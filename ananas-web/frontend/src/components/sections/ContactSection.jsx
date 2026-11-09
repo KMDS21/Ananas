@@ -1,133 +1,176 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { inquirySchema } from '../../schemas/inquiry'
-import Input    from '../ui/Input'
-import Button   from '../ui/Button'
-import GlassCard from '../ui/GlassCard'
+import useReveal from '../../hooks/useReveal'
 
 const API = import.meta.env.VITE_API_URL ?? 'http://localhost:5000'
 
-const INTERESTS = ['Fresh', 'Processed', 'Export', 'Partnership']
-
+/* Closing contact band: details on the left, form card on the right.
+   Validates with the shared schema, POSTs to the backend inquiries route,
+   and reports idle · sending · sent · error in place inline. */
 export default function ContactSection() {
-  const [status, setStatus] = useState('idle') // idle | loading | success | error
+  const { ref, className } = useReveal()
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const formRef = useRef(null)
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
     reset,
+    formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(inquirySchema) })
 
-  const onSubmit = async (data) => {
-    setStatus('loading')
+  const onSubmit = async (values) => {
     try {
+      setStatus('sending')
       const res = await fetch(`${API}/api/inquiries`, {
-        method:  'POST',
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify(data),
+        body: JSON.stringify(values),
       })
-      if (!res.ok) throw new Error('server')
-      setStatus('success')
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      setStatus('sent')
       reset()
-    } catch {
+    } catch (error) {
+      console.error(error)
       setStatus('error')
     }
   }
 
   return (
-    <section id="contact" className="section-spacing">
-      <div className="max-content">
-        <h2 className="mb-4">Let's talk pineapples</h2>
-        <p className="text-ink/70 mb-12 max-w-prose">
-          Ready to place a bulk order or explore a partnership?
-          Send us a message and we'll reply within 1–2 working days.
-        </p>
+    <section id="contact" className="section-pad" style={{ paddingTop: 'clamp(48px, 7vw, 88px)' }}>
+      <div className={`container-width grid-2 ${className}`} ref={ref}>
+        <div>
+          <p className="eyebrow">Contact</p>
+          <h2 style={{ margin: '16px 0 20px' }}>Talk to the people who grow it</h2>
+          <p className="lede">
+            Wholesale, retail and export enquiries — we reply within one
+            working day.
+          </p>
 
-        <div className="grid md:grid-cols-2 gap-12">
+          <div className="card" style={{ marginTop: 26 }}>
+            <p><strong>Address</strong> <span className="muted">[Confirm with Globura]</span></p>
+            <p style={{ marginTop: 10 }}><strong>Phone</strong> <span className="muted">[Confirm with Globura]</span></p>
+            <p style={{ marginTop: 10 }}><strong>Email</strong> <span className="muted">[Confirm with Globura]</span></p>
+          </div>
+        </div>
 
-          {/* ── Inquiry form ─────────────────────── */}
-          <GlassCard>
-            {status === 'success' ? (
-              <div className="text-center py-10 space-y-4">
-                <div className="text-6xl">🍍</div>
-                <h3 className="text-lime">Message received!</h3>
-                <p className="text-ink/70 text-sm">
-                  Thanks — we've got your message and will reply within 1–2 working days.
-                </p>
-                <Button variant="ghost" onClick={() => setStatus('idle')}>Send another</Button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <Input label="Name *"   id="name"    placeholder="Your name"     {...register('name')}    error={errors.name?.message} />
-                  <Input label="Company"  id="company" placeholder="Optional"      {...register('company')} error={errors.company?.message} />
+        <div className="card">
+          {status === 'sent' ? (
+            <div role="status" style={{ padding: '18px 4px' }}>
+              <h3 style={{ color: 'var(--leaf)' }}>Message received.</h3>
+              <p className="muted" style={{ marginTop: 8 }}>
+                We will be back to you within one working day.
+              </p>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                style={{ marginTop: 18 }}
+                onClick={() => setStatus('idle')}
+              >
+                Send another
+              </button>
+            </div>
+          ) : (
+            <form ref={formRef} onSubmit={handleSubmit(onSubmit)} noValidate>
+              <div className="grid-2" style={{ gap: 16 }}>
+                <div>
+                  <label className="field-label" htmlFor="c-name">Name *</label>
+                  <input
+                    id="c-name"
+                    className={`field ${errors.name ? 'is-invalid' : ''}`}
+                    autoComplete="name"
+                    {...register('name')}
+                  />
+                  {errors.name && <p className="field-error">{errors.name.message}</p>}
                 </div>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <Input label="Email *"            id="email" type="email" placeholder="you@example.com" {...register('email')} error={errors.email?.message} />
-                  <Input label="Phone / WhatsApp"   id="phone"              placeholder="+94 77 …"        {...register('phone')} error={errors.phone?.message} />
+                <div>
+                  <label className="field-label" htmlFor="c-company">Company</label>
+                  <input
+                    id="c-company"
+                    className="field"
+                    autoComplete="organization"
+                    {...register('company')}
+                  />
                 </div>
-
-                {/* Interest select */}
-                <div className="flex flex-col gap-1">
-                  <label htmlFor="interest" className="text-sm text-ink/70 font-medium">Interest *</label>
+                <div>
+                  <label className="field-label" htmlFor="c-email">Email *</label>
+                  <input
+                    id="c-email"
+                    type="email"
+                    className={`field ${errors.email ? 'is-invalid' : ''}`}
+                    autoComplete="email"
+                    {...register('email')}
+                  />
+                  {errors.email && <p className="field-error">{errors.email.message}</p>}
+                </div>
+                <div>
+                  <label className="field-label" htmlFor="c-phone">Phone</label>
+                  <input
+                    id="c-phone"
+                    type="tel"
+                    className="field"
+                    autoComplete="tel"
+                    {...register('phone')}
+                  />
+                </div>
+                <div>
+                  <label className="field-label" htmlFor="c-interest">Interested in *</label>
                   <select
-                    id="interest"
-                    className={`glass px-4 py-3 text-ink bg-transparent w-full rounded-glass ${errors.interest ? 'border-coral/80' : ''}`}
+                    id="c-interest"
+                    className={`field ${errors.interest ? 'is-invalid' : ''}`}
                     {...register('interest')}
                   >
-                    <option value="" className="bg-bg">Select…</option>
-                    {INTERESTS.map(o => (
-                      <option key={o} value={o} className="bg-bg">{o}</option>
-                    ))}
+                    <option value="">Select…</option>
+                    <option value="Fresh">Fresh pineapples</option>
+                    <option value="Processed">Processed products</option>
+                    <option value="Export">Export</option>
+                    <option value="Partnership">Partnership</option>
                   </select>
-                  {errors.interest && <span className="text-coral text-xs">{errors.interest.message}</span>}
+                  {errors.interest && <p className="field-error">{errors.interest.message}</p>}
                 </div>
+                <div>
+                  <label className="field-label" htmlFor="c-quantity">Quantity</label>
+                  <input
+                    id="c-quantity"
+                    className="field"
+                    placeholder="e.g. 500 kg / week"
+                    {...register('quantity')}
+                  />
+                </div>
+              </div>
 
-                <Input label="Quantity" id="quantity" placeholder="e.g. 5 tons, 100 crates" {...register('quantity')} />
-                <Input label="Message"  id="message"  as="textarea" rows={4} placeholder="Tell us more…" {...register('message')} error={errors.message?.message} />
+              <div style={{ marginTop: 16 }}>
+                <label className="field-label" htmlFor="c-message">Message</label>
+                <textarea
+                  id="c-message"
+                  className={`field ${errors.message ? 'is-invalid' : ''}`}
+                  rows={4}
+                  {...register('message')}
+                />
+                {errors.message && <p className="field-error">{errors.message.message}</p>}
+              </div>
 
-                {status === 'error' && (
-                  <p className="text-coral text-sm">
-                    We couldn't send your message. Check your email address and try again.
-                  </p>
-                )}
+              {status === 'error' && (
+                <p className="field-error" style={{ marginTop: 12 }}>
+                  That did not go through — please try again or email us
+                  directly.
+                </p>
+              )}
 
-                <Button type="submit" disabled={status === 'loading'} className="w-full">
-                  {status === 'loading' ? 'Sending…' : 'Send inquiry'}
-                </Button>
-              </form>
-            )}
-          </GlassCard>
-
-          {/* ── Contact info card ─────────────────── */}
-          <GlassCard className="space-y-6 self-start">
-            <div>
-              <div className="text-4xl mb-2" aria-hidden="true">🌿</div>
-              <h3 className="text-xl font-display">Globura Pvt Ltd</h3>
-              <p className="text-ink/50 text-sm mt-1">Sri Lanka</p>
-            </div>
-            <div className="space-y-3 text-sm text-ink/70">
-              <p>📍 Address: <span className="text-sun">[CONFIRM]</span></p>
-              <p>📞 Phone:   <span className="text-sun">[CONFIRM]</span></p>
-              <p>✉️  Email:   <span className="text-sun">[CONFIRM]</span></p>
-            </div>
-            <div className="pt-4 border-t border-white/10">
-              <a
-                href="https://wa.me/94XXXXXXXXX"
-                className="btn flex items-center gap-2 justify-center w-full"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="submit"
+                className="btn btn-gold btn-block"
+                style={{ marginTop: 20 }}
+                disabled={isSubmitting || status === 'sending'}
               >
-                <span aria-hidden="true">💬</span> WhatsApp us
-              </a>
-            </div>
-          </GlassCard>
-
+                {status === 'sending' ? 'Sending…' : 'Send message'}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </section>
   )
 }
-

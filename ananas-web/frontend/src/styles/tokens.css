@@ -1,43 +1,81 @@
+/* White-pineapple design tokens — built in the reference organization's way
+   (limoplusinfinity.com): one light canvas, one bold accent colour, one dark
+   contrast band (the footer), every component driven from these tokens.      */
 :root {
-  --bg:     #0b2c29;
-  --ink:    #fff8e7;
-  --sun:    #ffc93c;
-  --lime:   #9be564;
-  --teal:   #19c3c3;
-  --coral:  #ff6b6b;
-  --violet: #c79bff;
-  --orange: #ff7b00;
-  --accent: var(--sun);
-  --glass:  rgba(255,255,255,.12);
-  --edge:   rgba(255,255,255,.30);
-  --radius: 28px;
-  color-scheme: dark;
+  /* surfaces */
+  --bg:      #faf9f5;                 /* pineapple-flesh white — canvas      */
+  --surface: #f4f1e7;                 /* cream band (alternate sections)     */
+  --band:    #0b2c29;                 /* rind dark — footer / dark bands     */
+  --card:    #ffffff;
+
+  /* type */
+  --ink:       #11150f;               /* warm near-black body               */
+  --ink-70:    rgba(17, 21, 15, .70);
+  --ink-50:    rgba(17, 21, 15, .50);
+  --ink-12:    rgba(17, 21, 15, .12);
+
+  /* brand */
+  --gold:      #ffc61a;               /* ripe gold — signature colour       */
+  --gold-deep: #c96a00;               /* caramel — safe for large type      */
+  --gold-ink:  #2a1c00;               /* text on gold controls              */
+  --leaf:      #2f7a3f;               /* leaf green — secondary accent      */
+
+  /* structure */
+  --edge:   var(--ink-12);
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(17, 21, 15, .07);
+  --shadow-lift: 0 18px 44px rgba(17, 21, 15, .12);
+  --speed:  .3s;                      /* the reference site's transition    */
+
+  color-scheme: light;
 }
+
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   background: var(--bg);
   color: var(--ink);
-  font: 400 1.05rem/1.6 "DM Sans", system-ui, sans-serif;
+  font: 400 1rem/1.65 "Space Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1,h2,h3 {
-  font-family: "Bagel Fat One","DM Sans",system-ui,sans-serif;
-  font-weight: 400;
-  line-height: 1.05;
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
+h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.03em; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+h3 { font-size: clamp(1.1rem, 1.6vw, 1.35rem); letter-spacing: -.01em; }
 
-h1 { font-size: clamp(4.5rem, 15vw, 11rem); }
-h2 { font-size: clamp(2.2rem, 5vw,  3.6rem); }
-h3 { font-size: clamp(1.3rem, 2vw,  1.7rem); }
+a { color: inherit; text-decoration: none; }
+img, svg, video { max-width: 100%; display: block; }
+strong, b { font-weight: 600; }
 
-.section-spacing { padding-top: 96px; padding-bottom: 96px; }
-.max-content     { max-width: 1180px; margin-inline: auto; padding-inline: 6vw; }
-
-@media (max-width: 640px) {
-  .section-spacing { padding-top: 64px; padding-bottom: 64px; }
+.container-width {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
 }
+.section-pad  { padding-block: clamp(64px, 9vw, 112px); }
+.band-surface { background: var(--surface); }
 
+.eyebrow {
+  font-size: .8rem; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--gold-deep);
+}
+.muted   { color: var(--ink-70); }
+.small   { font-size: .9rem; }
+.lede    { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: var(--ink-70); max-width: 56ch; }
+.center  { text-align: center; }
+.mx-auto { margin-inline: auto; }
+
+/* one calm reveal, once, when a section enters — motion off, static as-is */
 @media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
-

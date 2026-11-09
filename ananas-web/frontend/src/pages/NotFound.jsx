@@ -1,13 +1,16 @@
-import Button from '../components/ui/Button'
-
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-6 text-center max-content">
-      <div className="text-8xl" aria-hidden="true">🍍</div>
-      <h1 className="font-display text-4xl">404</h1>
-      <p className="text-ink/70">That page went missing somewhere in the plantation.</p>
-      <Button href="/">Back to home</Button>
-    </div>
+    <section className="section-pad" style={{ paddingTop: 'clamp(140px, 20vh, 200px)' }}>
+      <div className="container-width center">
+        <p className="eyebrow">404</p>
+        <h1 style={{ margin: '18px 0 20px' }}>This page does not exist</h1>
+        <p className="lede mx-auto">
+          The page you were looking for is not here — head back to the front.
+        </p>
+        <a href="/" className="btn btn-gold" style={{ marginTop: 30 }}>
+          Back home
+        </a>
+      </div>
+    </section>
   )
 }
-

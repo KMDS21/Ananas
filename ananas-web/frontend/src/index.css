@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 /* @import must come before every other at-rule to keep postcss/vite quiet */
 @import './styles/tokens.css';
-@import './styles/glass.css';
+@import './styles/components.css';
 /* shadcn's "tw-animate-css" + "shadcn/tailwind.css" and the preset font
    "@fontsource-variable/nunito-sans" are Tailwind-v4-only / off-brand here:
    they compile to ~700 warnings + dead CSS under v3. Re-add with a v4 upgrade. */

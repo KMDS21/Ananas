@@ -1,34 +1,47 @@
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import useReducedMotion from './hooks/useReducedMotion'
-import Blobs from './components/layout/Blobs'
-import Navbar from './components/layout/Navbar'
-import Footer from './components/layout/Footer'
+import SiteHeader from './components/layout/SiteHeader'
+import SiteFooter from './components/layout/SiteFooter'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 
-export default function App() {
-  const location = useLocation() // App is rendered inside <BrowserRouter> (main.jsx)
-  const reduced = useReducedMotion()
+// prefers-reduced-motion as a live media query (widely supported).
+function usePrefersReduced() {
+  const [reduced, setReduced] = useState(
+    () => typeof window !== 'undefined'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
 
-  // Route transitions: one calm crossfade. Keyed on pathname only, so the
-  // same-page hash jumps (Meet the pineapples / Order in bulk) don't animate —
-  // the browser just scrolls to the anchor as before.
-  // Reduced motion: no initial/animate/exit handed back, so the same element
-  // renders as plain markup and switches instantly.
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = (event) => setReduced(event.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
+
+  return reduced
+}
+
+export default function App() {
+  const location = useLocation() // App renders inside <BrowserRouter> (main.jsx)
+  const reduced = usePrefersReduced()
+
+  // Route transitions: one calm crossfade, keyed on pathname so same-page
+  // hash jumps still just scroll. Reduced motion: no motion props handed
+  // back — the same tree renders plain and switches instantly.
   const shellProps = reduced
     ? {}
     : {
-        initial: { opacity: 0, y: 12 },
+        initial: { opacity: 0, y: 10 },
         animate: { opacity: 1, y: 0 },
         exit: { opacity: 0, y: -8 },
-        transition: { duration: 0.3, ease: 'easeOut' },
+        transition: { duration: 0.28, ease: 'easeOut' },
       }
 
   return (
     <>
-      <Blobs />
-      <Navbar />
+      <SiteHeader />
       <main>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={location.pathname} {...shellProps}>
@@ -39,7 +52,7 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </main>
-      <Footer />
+      <SiteFooter />
     </>
   )
 }

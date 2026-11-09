@@ -15,7 +15,8 @@
 ```
 ┌──────────────────────────────────────────────────────────┐
 │  Tier 1 — Presentation   ananas-web/frontend/            │
-│  React + Vite + Tailwind CSS + Framer Motion + GSAP      │
+│  React + Vite + Tailwind v3 + Framer Motion              │
+│  Design: light white-pineapple, one font (Space Grotesk)  │
 ├──────────────────────────────────────────────────────────┤
 │  Tier 2 — Application    ananas-web/backend/             │
 │  Node.js + Express + Zod + JWT + Nodemailer              │
@@ -32,20 +33,22 @@
 | # | Phase | Tier | Status |
 |---|---|---|---|
 | 0 | Scaffold — repo, tokens, models, routes | Both | ✅ Done |
-| 1 | Static pages — glass UI, all sections | Frontend | ✅ Done |
-| 2 | Animations — Framer Motion + GSAP + pineapple | Frontend | 🔄 Next |
-| 3 | Live form + API + email | Both | ⏳ |
+| 1 | Static pages — white-pineapple UI in the reference structure | Frontend | ✅ Done (rebuilt 2026-11-09) |
+| 2 | Animations — Framer reveals · count-up · marquee · slider (GSAP dropped) | Frontend | ✅ Done (simplified in rebuild) |
+| 3 | Live form + API + email | Frontend + Backend | 🔄 Next |
 | 4 | Real gallery + lightbox | Frontend + Backend | ⏳ |
 | 5 | SEO + accessibility + performance | Frontend | ⏳ |
 | 6 | Handover — README, checklist, analytics | Both | ⏳ |
 
 **Commit record lives in `INTEGRATION_LOG.md`** (append-only: hash, areas, what, why, follow-ups). Also done since the table's last pass: hardened `.gitignore`, repo-wide line-ending cleanup, shadcn init in `ananas-web/frontend` (`18f02f1`), and docs synced to the real `frontend/` + `backend/` tree.
 
+**Rebuild 2026-11-09:** the owner had the previous site UI/UX removed and the home page rebuilt **in limoplusinfinity.com's organization layout** (hero → count-up figures → logo strip → services grid → about/% band → film CTA with modal → testimonials → contact) using a **white-pineapple palette** (light canvas, gold + leaf accents, one dark footer band), **one font** (Space Grotesk), and **no emoji glyphs anywhere**. The old glass/blobs/tilt/GSAP stack, `GSAP` dependency, gallery/varieties/journey sections, `AnimatedPineapple` and `ANANS_CONTENT_AND_UI_SPEC.md` (deleted by the owner; kept in git history) were dropped. Phases 3–4 still mention sections that no longer exist — re-scope when they start.
+
 ---
 
 ## FRONTEND FOCUS — Detailed Task List
 
-### Phase 2 — Animations 🔄 Next
+### Phase 2 — Animations ✅ Done (task list from the pre-rebuild build; components named below were removed in the 2026-11-09 rebuild, kept only for history)
 
 #### 2.1 Framer Motion — Hero Entrance
 - [ ] Wrap `HeroSection` text in `motion.div` with staggered `variants`
@@ -191,62 +194,58 @@ frontend/
 │   └── images/                ⬜ (real photos go here)
 └── src/
     ├── main.jsx               ✅
-    ├── App.jsx                ✅
-    ├── index.css              ✅
+    ├── App.jsx                ✅ (header/footer shell + route crossfade)
+    ├── index.css              ✅ (tokens + components css, one font import)
     ├── styles/
-    │   ├── tokens.css         ✅
-    │   └── glass.css          ✅
+    │   ├── tokens.css         ✅ white-pineapple tokens
+    │   └── components.css     ✅ all component styles (no glass/blobs)
     ├── components/
     │   ├── layout/
-    │   │   ├── Blobs.jsx      ✅  ⬜ add pointer parallax
-    │   │   ├── Navbar.jsx     ✅
-    │   │   └── Footer.jsx     ✅
+    │   │   ├── SiteHeader.jsx ✅ floating pill nav
+    │   │   └── SiteFooter.jsx ✅ the one dark band
     │   ├── ui/
-    │   │   ├── GlassCard.jsx  ✅  ⬜ add Framer tilt
-    │   │   ├── Button.jsx     ✅
-    │   │   └── Input.jsx      ✅
-    │   ├── hero/
-    │   │   └── AnimatedPineapple.jsx  ✅
+    │   │   ├── button.tsx     ✅ shadcn (unused infra)
+    │   │   └── Input.jsx      ✅ shadcn (unused infra; `.glass` class gone)
     │   └── sections/
-    │       ├── HeroSection.jsx        ✅  ⬜ Framer entrance
-    │       ├── StorySection.jsx       ✅  ⬜ GSAP counter
-    │       ├── VarietiesSection.jsx   ✅  ⬜ AnimatePresence panel
-    │       ├── JourneySection.jsx     ✅  ⬜ GSAP scroll line
-    │       ├── ValuesSection.jsx      ✅
-    │       ├── GallerySection.jsx     ✅  ⬜ real images + lightbox
-    │       └── ContactSection.jsx     ✅
+    │       ├── HeroSection.jsx       ✅
+    │       ├── StatsSection.jsx      ✅ count-up figures
+    │       ├── LogosMarqueeSection.jsx ✅ logo strip
+    │       ├── ServicesSection.jsx   ✅ hover tiles
+    │       ├── AboutSection.jsx      ✅ about + % band
+    │       ├── VideoCtaSection.jsx   ✅ film CTA + modal
+    │       ├── TestimonialsSection.jsx ✅ slider
+    │       └── ContactSection.jsx    ✅ RHF + zod → POST /api/inquiries
     ├── pages/
-    │   ├── Home.jsx           ✅
+    │   ├── Home.jsx           ✅ composes the sections above
     │   └── NotFound.jsx       ✅
-    ├── animations/            ⬜ gsap timelines, framer variants
     ├── hooks/
-    │   ├── useScrollReveal.js ⬜
-    │   └── useReducedMotion.js ⬜
+    │   ├── useReveal.js       ✅ IO once, motion-safe
+    │   └── usePrefersReduced.js ✅ live matchMedia query
     ├── services/
     │   └── api.js             ⬜ axios/fetch wrapper
     ├── schemas/
     │   └── inquiry.js         ✅
     └── content/
-        ├── varieties.js       ✅
-        ├── journey.js         ✅
-        └── values.js          ✅
+        └── site.js            ✅ nav, stats, services, %, testimonials
 ```
 
 ---
 
-## Colour Reference
+## Colour Reference — white-pineapple (rebuilt 2026-11-09)
 
-| Token | Hex |
-|---|---|
-| `--bg` | `#0B2C29` |
-| `--sun` | `#FFC93C` |
-| `--lime` | `#9BE564` |
-| `--teal` | `#19C3C3` |
-| `--coral` | `#FF6B6B` |
-| `--violet` | `#C79BFF` |
-| `--orange` | `#FF7B00` |
+| Token | Hex | Role |
+|---|---|---|
+| `--bg` | `#FAF9F5` | page canvas (pineapple-flesh white) |
+| `--surface` | `#F4F1E7` | cream band (alternate sections) |
+| `--band` | `#0B2C29` | rind dark — footer / dark bands only |
+| `--ink` | `#11150F` | body text (warm near-black) |
+| `--gold` | `#FFC61A` | signature colour (buttons, accents) |
+| `--gold-deep` | `#C96A00` | caramel — AA-safe for large type |
+| `--leaf` | `#2F7A3F` | secondary accent, focus rings |
+| `--edge` | `rgba(17,21,15,.12)` | hairline borders |
 
-Variety accents: MD2 `#FFC93C` · Mauritius `#9BE564` · Kew `#FF8A5C`
+Reference: limoplusinfinity.com's template (light canvas · one accent · one dark footer band), re-coloured for Anans — purple (`#B039EC`) excluded by design.
+Font: **Space Grotesk** only (former Bagel Fat One + DM Sans retired in the rebuild).
 
 ---
 
