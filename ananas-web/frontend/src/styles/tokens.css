@@ -52,12 +52,16 @@ a { color: inherit; text-decoration: none; }
 img, svg, video { max-width: 100%; display: block; }
 strong, b { font-weight: 600; }
 
+/* Full-screen-first container: capped for readability only on very wide
+   screens (up to 1720px), with gutters that stay small (16–36px) so large
+   monitors use almost the whole width. */
 .container-width {
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1720px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 5vw, 48px);
+  padding-inline: clamp(16px, 2vw, 36px);
 }
-.section-pad  { padding-block: clamp(64px, 9vw, 112px); }
+.section-pad  { padding-block: clamp(56px, 9vw, 112px); }
 .band-surface { background: var(--surface); }
 
 .eyebrow {

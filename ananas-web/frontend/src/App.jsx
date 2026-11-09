@@ -41,8 +41,9 @@ export default function App() {
 
   return (
     <>
+      <a href="#main" className="skip-link">Skip to content</a>
       <SiteHeader />
-      <main>
+      <main id="main">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={location.pathname} {...shellProps}>
             <Routes location={location}>
