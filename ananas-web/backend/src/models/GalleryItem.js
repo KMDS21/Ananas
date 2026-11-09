@@ -8,3 +8,4 @@ const galleryItemSchema = new mongoose.Schema({
 }, { timestamps: true })
 
 export default mongoose.model('GalleryItem', galleryItemSchema)
+

@@ -51,3 +51,4 @@ if (!existing) {
 
 await mongoose.disconnect()
 console.log('🌿 Seed complete')
+

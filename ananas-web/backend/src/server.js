@@ -9,3 +9,4 @@ connectDB().then(() => {
     console.log(`🍍 Anans backend running → http://localhost:${PORT}`)
   )
 })
+

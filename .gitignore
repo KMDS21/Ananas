@@ -1,9 +1,38 @@
+# Dependencies
 node_modules/
-dist/
+
+# Environment (keep *.example files tracked)
 .env
-.env.local
+.env.*
+!.env.example
+
+# Logs
 *.log
+
+# Build output
+dist/
+build/
+.vite/
+.cache/
+
+# Test / coverage
+coverage/
+test-results/
+playwright-report/
+
+# Backend runtime
+*.pid
+/ananas-web/backend/uploads/
+
+# OS / editor
 .DS_Store
 Thumbs.db
-.vite/
+.idea/
+*.swp
+*.vsix
 
+# Repo-local agent skills (regenerated from registry; skills-lock.json stays tracked)
+.agents/
+
+# Temp
+*.tmp

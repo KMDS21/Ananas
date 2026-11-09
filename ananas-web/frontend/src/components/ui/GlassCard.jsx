@@ -5,3 +5,4 @@ export default function GlassCard({ children, className = '', ...props }) {
     </div>
   )
 }
+

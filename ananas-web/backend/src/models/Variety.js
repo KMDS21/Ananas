@@ -10,3 +10,4 @@ const varietySchema = new mongoose.Schema({
 }, { timestamps: true })
 
 export default mongoose.model('Variety', varietySchema)
+

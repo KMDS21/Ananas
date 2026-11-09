@@ -11,3 +11,4 @@ export const inquirySchema = z.object({
   quantity: z.string().max(100).optional(),
   message:  z.string().max(2000).optional(),
 })
+

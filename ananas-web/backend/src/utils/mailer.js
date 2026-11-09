@@ -24,3 +24,4 @@ Message:  ${inquiry.message  || '—'}
     `.trim(),
   })
 }
+

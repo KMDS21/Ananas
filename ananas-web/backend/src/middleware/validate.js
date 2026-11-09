@@ -8,3 +8,4 @@ export function validate(schema) {
     next()
   }
 }
+

@@ -6,3 +6,4 @@ export const VALUES = [
   { icon: '🍍', title: 'Freshness',      line: 'Short routes from farm to buyer.' },
   { icon: '📈', title: 'Growth',         line: 'New products and new markets.' },
 ]
+

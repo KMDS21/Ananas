@@ -40,3 +40,4 @@ h3 { font-size: clamp(1.3rem, 2vw,  1.7rem); }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation: none !important; transition: none !important; }
 }
+

@@ -5,3 +5,4 @@ export const JOURNEY_STEPS = [
   { number: '04', title: 'Pack',    emoji: '📦', description: 'Sorted by size and grade, then packed with care.' },
   { number: '05', title: 'Deliver', emoji: '🚛', description: 'Kept cool and sent to your door.' },
 ]
+

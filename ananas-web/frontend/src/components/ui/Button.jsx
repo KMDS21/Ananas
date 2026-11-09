@@ -3,3 +3,4 @@ export default function Button({ children, variant = 'primary', href, className 
   if (href) return <a href={href} className={cls}>{children}</a>
   return <button className={cls} {...props}>{children}</button>
 }
+

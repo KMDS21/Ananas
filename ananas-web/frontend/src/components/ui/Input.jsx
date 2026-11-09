@@ -16,3 +16,4 @@ const Input = forwardRef(function Input({ label, id, error, as: Tag = 'input', .
 })
 
 export default Input
+
