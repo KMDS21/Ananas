@@ -1,10 +1,14 @@
+import { motion } from 'framer-motion'
+import useScrollReveal from '../../hooks/useScrollReveal'
 import GlassCard from '../ui/GlassCard'
 import { VALUES } from '../../content/values'
 
 export default function ValuesSection() {
+  const { ref, revealProps } = useScrollReveal()
+
   return (
     <section id="values" className="section-spacing">
-      <div className="max-content">
+      <motion.div ref={ref} {...revealProps} className="max-content">
         <h2 className="mb-12">What we believe in</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
           {VALUES.map(v => (
@@ -18,7 +22,7 @@ export default function ValuesSection() {
             </GlassCard>
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

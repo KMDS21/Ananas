@@ -1,10 +1,14 @@
+import { motion } from 'framer-motion'
+import useScrollReveal from '../../hooks/useScrollReveal'
 import GlassCard from '../ui/GlassCard'
 import { JOURNEY_STEPS } from '../../content/journey'
 
 export default function JourneySection() {
+  const { ref, revealProps } = useScrollReveal()
+
   return (
     <section id="journey" className="section-spacing">
-      <div className="max-content">
+      <motion.div ref={ref} {...revealProps} className="max-content">
         <h2 className="mb-4">Field to table</h2>
         <p className="text-ink/70 mb-12 max-w-prose">
           Every Anans pineapple passes through five careful stages before it reaches you.
@@ -27,7 +31,7 @@ export default function JourneySection() {
             </GlassCard>
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

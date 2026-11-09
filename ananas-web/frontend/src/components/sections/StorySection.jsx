@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion'
+import useScrollReveal from '../../hooks/useScrollReveal'
 import GlassCard from '../ui/GlassCard'
 
 const STATS = [
@@ -7,9 +9,11 @@ const STATS = [
 ]
 
 export default function StorySection() {
+  const { ref, revealProps } = useScrollReveal()
+
   return (
     <section id="story" className="section-spacing">
-      <div className="max-content">
+      <motion.div ref={ref} {...revealProps} className="max-content">
         <div className="grid md:grid-cols-2 gap-12 items-start">
 
           {/* What we do */}
@@ -39,7 +43,7 @@ export default function StorySection() {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

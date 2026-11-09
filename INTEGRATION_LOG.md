@@ -16,7 +16,7 @@ Docs: `ANANS_CONTENT_AND_UI_SPEC.md` (content + UI spec) · `ANANS_PROJECT_PLAN.
 |---|---|
 | Repo scaffold, 3-tier app (React/Vite + Express/Mongo) | ✅ Done |
 | Design tokens, glass CSS, static page and all sections | ✅ Done |
-| Animations (Framer Motion, GSAP, pineapple) | ⏭ Next |
+| Animations (Framer Motion, GSAP, pineapple) | 🔄 In progress |
 | Live form + API + email | ⏳ |
 | Gallery + lightbox + media | ⏳ |
 | SEO, accessibility, performance | ⏳ |
@@ -81,5 +81,20 @@ Docs: `ANANS_CONTENT_AND_UI_SPEC.md` (content + UI spec) · `ANANS_PROJECT_PLAN.
 - **Why:** the docs and the repo had drifted apart (wrong folder names, status mismatch, shadcn reality undocumented), and the working model changed: frontend work on `frontend`, committed as **single commit per unit of work with docs included** — hence no more docs-only commits.
 - **Notes:** `.gitignore` stays tracked on **both** branches deliberately (shared infrastructure — deleting it at the branch root would drop ignore rules on every later merge back to `main`). Nothing was history-rewritten; the branches currently point at the same lineage, so existing files are simply present on both.
 - **Follow-ups:** Work next in this order on branch `frontend`: doc leftovers (none) → animations (`framer-motion`, `gsap` still to install) → live form + API → gallery/media → SEO/performance → handover.
+
+### 2026-11-09 — this commit Animation foundations: hero entrance, route transitions, section scroll reveals (Unit A)
+- **Areas:** `ananas-web/frontend` · deps, 2 new hooks, 6 files touched
+- **What:**
+  - Installed `framer-motion` + `gsap` (gsap lands with Unit C; installed now so the dep pair stays together).
+  - **Hero entrance** (`HeroSection.jsx`): one orchestrated load moment via container variants — `staggerChildren: 0.15`, `delayChildren: 0.15`; H1/tagline/body/buttons rise `y: 60 → 0` (0.7s ease-out each), pineapple springs in `scale: 0.8 → 1` (delay 0.2s).
+  - **Route transitions** (`App.jsx`): `AnimatePresence mode="wait"` + `motion.div` keyed on `location.pathname` — one calm crossfade (0.3s). Hash-only changes (`/#varieties`, `/#contact` on the hero buttons) deliberately don't animate: key is pathname, so the browser still just jumps to the anchor. `App` uses `useLocation` safely because `main.jsx` renders it inside `<BrowserRouter>`.
+  - **Section reveals**: new `hooks/useScrollReveal.js` (ref + `useInView` from framer's `once: true`, margin `-10%`) and `hooks/useReducedMotion.js` (live `matchMedia` listener — needed because framer drives inline styles the CSS kill-switch can't touch). Spread `revealProps` on each section's `max-content` wrapper: `StorySection`, `VarietiesSection`, `JourneySection`, `ValuesSection` — fade + `y: 28`, once only, no per-card cascades (spec §4.5).
+  - **Reduced motion** — honoured at both layers: `tokens.css` global `!important` kill-switch for CSS (already existed) + both hooks returning empty props / `initial`-only equivalents so nothing is ever hidden or moved.
+  - Fix-ups: my own two write-slip errors caught before build (hero body typo `Anns`, a leftover nonsense `Shell` ternary in `App.jsx`).
+- **Verified:** `npm run build` ✔ built in ~2s · `npm run lint` ✔ (one warning, pre-existing, inside shadcn's `button.tsx`) · reduced-motion CSS confirmed at `tokens.css:40`.
+- **Follow-ups:**
+  - **Manual browser check not done yet** (no headless browser available in this environment): open `npm run dev`, confirm hero sequence, that hero hash buttons still scroll, reveals fire on scroll, and DevTools → *Emulate prefers-reduced-motion* freezes everything.
+  - Bundle crossed 500 kB minified (535 kB / 170 kB gzip; +142 kB from framer-motion) → a Phase-5 perf item: `AnimatePresence`/grunt imports could be code-split later.
+  - `gsap` is installed but unused until Unit C (journey scroll-line, stat counters).
 
 ---

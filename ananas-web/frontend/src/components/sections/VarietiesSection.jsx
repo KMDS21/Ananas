@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
+import useScrollReveal from '../../hooks/useScrollReveal'
 import GlassCard from '../ui/GlassCard'
 import { VARIETIES } from '../../content/varieties'
 
@@ -10,11 +12,12 @@ export default function VarietiesSection() {
     document.documentElement.style.setProperty('--accent', VARIETIES[active].color)
   }, [active])
 
+  const { ref, revealProps } = useScrollReveal()
   const v = VARIETIES[active]
 
   return (
     <section id="varieties" className="section-spacing">
-      <div className="max-content">
+      <motion.div ref={ref} {...revealProps} className="max-content">
         <h2 className="mb-10">Our varieties</h2>
 
         {/* Tab bar */}
@@ -60,7 +63,7 @@ export default function VarietiesSection() {
             ))}
           </div>
         </GlassCard>
-      </div>
+      </motion.div>
     </section>
   )
 }
