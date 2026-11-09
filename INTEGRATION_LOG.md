@@ -97,4 +97,16 @@ Docs: `ANANS_CONTENT_AND_UI_SPEC.md` (content + UI spec) · `ANANS_PROJECT_PLAN.
   - Bundle crossed 500 kB minified (535 kB / 170 kB gzip; +142 kB from framer-motion) → a Phase-5 perf item: `AnimatePresence`/grunt imports could be code-split later.
   - `gsap` is installed but unused until Unit C (journey scroll-line, stat counters).
 
+### 2026-11-09 — this commit Animation interactions: variety crossfade, card tilt, blob parallax (Unit B)
+- **Areas:** `ananas-web/frontend` · 4 files (`VarietiesSection.jsx`, `GlassCard.jsx`, `Blobs.jsx`, this file)
+- **What:**
+  - **Variety panel crossfade** (`VarietiesSection.jsx`): content now wrapped in `AnimatePresence mode="wait"` + `motion.div key={active}` — panel swaps with `x: 20 → 0` + fade (0.35s ease-out), exit `x: 0 → -12`. Colour crossfade stays CSS (`transition: background .5s` on tabs/panel). Reduced motion hands motion-prop back an empty object, so the same tree swaps instantly.
+  - **Glass-card tilt** (`GlassCard.jsx`): inner `motion.div` with `useMotionValue(rotateX/rotateY)` gated ±8° from the pointer's position over the card, `useSpring` (stiffness 150 / damping 16 / mass 0.5) for the walk back to level on `pointerleave`. Fully gated: `(pointer: fine)` only + `tilt` prop + `!prefersReduced`; touch and reduced-motion users get the plain card with all existing handlers/props untouched.
+  - **Blob pointer parallax** (`Blobs.jsx`): `pointermove` (rAF lerp at 0.08/frame, stops when settled) shifts each of the four blobs by its own amplitude (±13–26px at full deflection). Key technical call: the blobs' `@keyframes drift` animates `transform`, and a running animation overrides an inline transform — so the offset writes the **independent `translate` property**, which composes with `transform` instead of fighting it. Also: the component now renders its blobs via `BLOBS.map` (ref kept on the wrapper) rather than hard-coded markup, and everything is cleaned up on unmount (disturbed nodes get their `translate` reset).
+  - **Write-slip caught:** the first `GlassCard.jsx` write came out garbled (unbalanced JSX + a half-finished CSS-var `transform` idea) — overwritten with the clean implementation before anything else ran.
+- **Verified:** `npm run build` ✔ built in 1.89s · `npm run lint` ✔ (one warning, pre-existing, inside shadcn's `button.tsx`).
+- **Follow-ups:**
+  - Still no manual browser check anywhere yet — add Unit A's checks to it: tilt is desktop-only (can't be verified here), blob `translate` needs Chrome 104+ / Safari 14.1+ / modern Firefox — older browsers just skip the offset and keep drifting normally, which is the intended graceful fallback.
+  - `gsap` unused until Unit C (journey scroll-line draw + counters), then the gallery lightbox closes out the animation plan.
+
 ---
