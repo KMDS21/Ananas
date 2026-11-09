@@ -10,7 +10,7 @@ const MAX_DEG = 8 // tilt ceiling on each axis (spec: about -8/+8)
 // reduced-motion users. The tilt lives on an *inner* motion wrapper so card
 // class hooks (hover:scale-105 etc.) keep working — framer writes transforms
 // inline and would otherwise beat those rules.
-export default function GlassCard({ children, className = '', tilt = true, ...props }) {
+export default function GlassCard({ children, className = '', tilt = true, ref, ...props }) {
   const prefersReduced = useReducedMotion()
   const [fine] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches,
@@ -36,14 +36,14 @@ export default function GlassCard({ children, className = '', tilt = true, ...pr
 
   if (!tiltable) {
     return (
-      <div className={`glass p-6 ${className}`} {...props}>
+      <div ref={ref} className={`glass p-6 ${className}`} {...props}>
         {children}
       </div>
     )
   }
 
   return (
-    <div className={`glass p-6 ${className}`} {...props}>
+    <div ref={ref} className={`glass p-6 ${className}`} {...props}>
       <motion.div
         className="h-full w-full"
         style={{ rotateX: springX, rotateY: springY, transformPerspective: 900 }}
