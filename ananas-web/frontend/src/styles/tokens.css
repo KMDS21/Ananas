@@ -1,0 +1,42 @@
+:root {
+  --bg:     #0b2c29;
+  --ink:    #fff8e7;
+  --sun:    #ffc93c;
+  --lime:   #9be564;
+  --teal:   #19c3c3;
+  --coral:  #ff6b6b;
+  --violet: #c79bff;
+  --orange: #ff7b00;
+  --accent: var(--sun);
+  --glass:  rgba(255,255,255,.12);
+  --edge:   rgba(255,255,255,.30);
+  --radius: 28px;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.05rem/1.6 "DM Sans", system-ui, sans-serif;
+}
+
+h1,h2,h3 {
+  font-family: "Bagel Fat One","DM Sans",system-ui,sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+h1 { font-size: clamp(4.5rem, 15vw, 11rem); }
+h2 { font-size: clamp(2.2rem, 5vw,  3.6rem); }
+h3 { font-size: clamp(1.3rem, 2vw,  1.7rem); }
+
+.section-spacing { padding-top: 96px; padding-bottom: 96px; }
+.max-content     { max-width: 1180px; margin-inline: auto; padding-inline: 6vw; }
+
+@media (max-width: 640px) {
+  .section-spacing { padding-top: 64px; padding-bottom: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation: none !important; transition: none !important; }
+}
