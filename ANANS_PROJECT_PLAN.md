@@ -3,6 +3,9 @@
 > **Brand:** Anans by Globura Pvt Ltd, Sri Lanka
 > **Stack:** 3-Tier MERN — React (Vite) · Express · MongoDB
 > **Spec:** `ANANS_CONTENT_AND_UI_SPEC.md`
+> **Branches:** `main` (history so far) · `frontend` (all frontend build work from 2026-11-09)
+> **Commit rule:** one commit per unit of work — code, spec/plan updates and its `INTEGRATION_LOG.md` entry in a single commit (no docs-only commits)
+> **Commit record:** `INTEGRATION_LOG.md` (append-only)
 > **Updated:** 2026-11-09
 
 ---
@@ -35,6 +38,8 @@
 | 4 | Real gallery + lightbox | Frontend + Backend | ⏳ |
 | 5 | SEO + accessibility + performance | Frontend | ⏳ |
 | 6 | Handover — README, checklist, analytics | Both | ⏳ |
+
+**Commit record lives in `INTEGRATION_LOG.md`** (append-only: hash, areas, what, why, follow-ups). Also done since the table's last pass: hardened `.gitignore`, repo-wide line-ending cleanup, shadcn init in `ananas-web/frontend` (`18f02f1`), and docs synced to the real `frontend/` + `backend/` tree.
 
 ---
 

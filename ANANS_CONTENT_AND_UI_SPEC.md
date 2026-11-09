@@ -461,13 +461,15 @@ function pick(i){ document.documentElement.style.setProperty("--accent", VARIETI
 
 **Accepted trade-off:** React (client-side) has weaker built-in SEO than Next.js. Using Helmet and prerendering reduces this, as in your Cyrus IT MERN build. **Option:** use Next.js instead of Vite with the same Express/Mongo ideas if SEO matters more than learning the classic MERN split.
 
+**Setup note (2026-11-09):** the frontend is on **Tailwind CSS v3** with a `components.json` from `shadcn@latest init --preset b27Gcs0u --template vite`. shadcn's colour names are mapped to the Anans palette in `tailwind.config.js` (`background`→`--bg`, `primary`→`--sun`, `ring`→`--teal`, …), its Tailwind-v4-only CSS (`tw-animate-css`, `shadcn/tailwind.css`) is not imported under v3, and the preset font (Nunito Sans) is off — the spec's two fonts (Bagel Fat One + DM Sans) stay. Decision pending: migrate to Tailwind v4 (then re-enable those imports). Install new components with `npx shadcn@latest add <name>` in `ananas-web/frontend/`.
+
 ---
 
 ## 14. Project structure
 
 ```
 anans-web/
-├─ client/                          # React (Vite)
+├─ frontend/                        # React (Vite)
 │  ├─ public/
 │  │  ├─ images/                    # plantation, harvest, packing (WebP)
 │  │  ├─ lottie/pineapple.json
@@ -492,7 +494,7 @@ anans-web/
 │  │  └─ styles/                    # index.css, tokens.css, glass.css
 │  ├─ index.html  vite.config.js  tailwind config
 │  └─ .env.example                  # VITE_API_URL
-├─ server/                          # Express API
+├─ backend/                         # Express API
 │  ├─ src/
 │  │  ├─ app.js  server.js
 │  │  ├─ config/db.js               # Mongoose connection
@@ -504,13 +506,13 @@ anans-web/
 │  │  └─ seeds/seed.js              # sample varieties + admin user
 │  ├─ tests/                        # Supertest API tests
 │  └─ .env.example                  # MONGODB_URI, JWT_SECRET, EMAIL_API_KEY, CONTACT_TO_EMAIL, CLIENT_URL
-├─ package.json                     # scripts to run client and server together
+├─ package.json                     # scripts to run frontend and backend together
 └─ README.md                        # setup, env vars, how to run
 ```
 
 **Inquiry model (Mongoose)**
 ```js
-// server/src/models/Inquiry.js
+// backend/src/models/Inquiry.js
 import mongoose from "mongoose";
 
 const inquirySchema = new mongoose.Schema({

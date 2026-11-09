@@ -4,6 +4,8 @@ Append-only record of every commit with details: what changed, why, and any issu
 
 **Maintaining this file:** whenever you commit, add an entry in the same step — date, short hash, title, area touched, what changed, why, and follow-ups. Never rewrite earlier entries; append corrections instead.
 
+**Branches:** frontend build work happens on the **`frontend`** branch, as one commit per unit of work with code, docs/spec updates and this log entry together (no docs-only commits like the early `01a4b50`/`cae1e95`). `main` holds history as built to 2026-11-09; merge when both streams need to meet. An entry for the commit it sits in identifies itself as "this commit", since its own hash can't be written inside it.
+
 Docs: `ANANS_CONTENT_AND_UI_SPEC.md` (content + UI spec) · `ANANS_PROJECT_PLAN.md` (architecture + task list).
 
 ---
@@ -14,7 +16,7 @@ Docs: `ANANS_CONTENT_AND_UI_SPEC.md` (content + UI spec) · `ANANS_PROJECT_PLAN.
 |---|---|
 | Repo scaffold, 3-tier app (React/Vite + Express/Mongo) | ✅ Done |
 | Design tokens, glass CSS, static page and all sections | ✅ Done |
-| Animations (Framer Motion, GSAP, pineapple) | 🔄 In progress |
+| Animations (Framer Motion, GSAP, pineapple) | ⏭ Next |
 | Live form + API + email | ⏳ |
 | Gallery + lightbox + media | ⏳ |
 | SEO, accessibility, performance | ⏳ |
@@ -67,5 +69,17 @@ Docs: `ANANS_CONTENT_AND_UI_SPEC.md` (content + UI spec) · `ANANS_PROJECT_PLAN.
   - Decide Tailwind v4 migration later (re-add `tw-animate-css` + `shadcn/tailwind.css` when doing it).
   - `components.json` says `"tsx": true` while the app is JS — half TS files now exist (`button.tsx`, `lib/utils.ts`); either accept or port on next pic.
   - `dist/` rebuilt locally; still no `framer-motion`/`gsap` (they land with the animation work, not yet checked out).
+
+### 2026-11-09 — this commit (first on branch `frontend`) Docs synced to reality, branch work rules set
+- **Areas:** `ANANS_CONTENT_AND_UI_SPEC.md`, `ANANS_PROJECT_PLAN.md`, `INTEGRATION_LOG.md`
+- **What:**
+  - Created branch **`frontend`** from `main` (clean tree) for all frontend build work; `main` keeps history as built so far.
+  - Spec §14 project-structure tree corrected to the real folders: `client/` → `frontend/`, `server/` → `backend/` (plus the `package.json` comment and the `// backend/src/models/Inquiry.js` path).
+  - Spec §13 gained a **Setup note (2026-11-09)** recording the actual frontend state: Tailwind **v3** + `components.json` from the `shadcn@latest init --preset b27Gcs0u --template vite` run, shadcn colour names mapped to the Anans palette in `tailwind.config.js`, the v4-only CSS and preset font deliberately not imported under v3 (two-font spec cap), the pending **Tailwind v4 decision**, and `npx shadcn@latest add <name>` in `ananas-web/frontend/` for future components.
+  - `ANANS_PROJECT_PLAN.md` header now carries **Branches / Commit rule / Commit record**, and its status block points at `INTEGRATION_LOG.md`; the log's Status row for animations corrected (nothing has landed yet → ⏭ Next).
+  - This file gained the **Branches** work rule; this entry closes it.
+- **Why:** the docs and the repo had drifted apart (wrong folder names, status mismatch, shadcn reality undocumented), and the working model changed: frontend work on `frontend`, committed as **single commit per unit of work with docs included** — hence no more docs-only commits.
+- **Notes:** `.gitignore` stays tracked on **both** branches deliberately (shared infrastructure — deleting it at the branch root would drop ignore rules on every later merge back to `main`). Nothing was history-rewritten; the branches currently point at the same lineage, so existing files are simply present on both.
+- **Follow-ups:** Work next in this order on branch `frontend`: doc leftovers (none) → animations (`framer-motion`, `gsap` still to install) → live form + API → gallery/media → SEO/performance → handover.
 
 ---
