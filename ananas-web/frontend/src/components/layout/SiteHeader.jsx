@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { NAV_LINKS } from '../../content/site'
 
 /* Fixed floating pill bar — light, translucent, the reference organization's
@@ -35,18 +36,22 @@ export default function SiteHeader() {
     <>
       <header className="topbar">
         <div className="bar-track">
-          <a href="#home" className="brandmark" onClick={() => setOpen(false)}>
+          <Link to="/" className="brandmark" onClick={() => setOpen(false)}>
             <span className="dot" aria-hidden="true" />
             Anans
-          </a>
+          </Link>
 
           <nav className="navlinks" aria-label="Main navigation">
             {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href}>{link.label}</a>
+              link.href.startsWith('/') && !link.href.includes('#') ? (
+                <Link key={link.href} to={link.href}>{link.label}</Link>
+              ) : (
+                <a key={link.href} href={link.href}>{link.label}</a>
+              )
             ))}
           </nav>
 
-          <a href="#contact" className="btn btn-dark btn-sm nav-cta">Order in bulk</a>
+          <Link to="/contact" className="btn btn-dark btn-sm nav-cta">Order in bulk</Link>
 
           <button
             ref={btnRef}
@@ -69,17 +74,23 @@ export default function SiteHeader() {
       {open && (
         <nav id="site-drawer" className="nav-drawer" aria-label="Main navigation">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              {link.label}
-            </a>
+            link.href.startsWith('/') && !link.href.includes('#') ? (
+              <Link key={link.href} to={link.href} onClick={() => setOpen(false)}>
+                {link.label}
+              </Link>
+            ) : (
+              <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+                {link.label}
+              </a>
+            )
           ))}
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="btn btn-dark drawer-cta"
             onClick={() => setOpen(false)}
           >
             Order in bulk
-          </a>
+          </Link>
         </nav>
       )}
     </>

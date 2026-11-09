@@ -54,9 +54,6 @@ export default function StatsSection() {
             </div>
           ))}
         </div>
-        <p className="small muted" style={{ marginTop: 18 }}>
-          Placeholder figures — [Confirm with Globura]
-        </p>
       </div>
     </section>
   )

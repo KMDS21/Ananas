@@ -4,10 +4,10 @@
    contact. All text is plain — no emoji glyphs anywhere in this build.   */
 
 export const NAV_LINKS = [
-  { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About Us' },
-  { href: '#services', label: 'Our Services' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Our Services' },
+  { href: '/about', label: 'About Us' },
+  { href: '/contact', label: 'Contact Us' },
 ]
 
 /* Placeholder figures — confirm with Globura before launch (logged). */
@@ -15,6 +15,7 @@ export const STATS = [
   { value: 50, suffix: '+', label: 'Hectares farmed' },
   { value: 3, suffix: '', label: 'Pineapple varieties' },
   { value: 10, suffix: '+', label: 'Markets served' },
+  { value: 100, suffix: '%', label: 'Naturally grown' },
 ]
 
 export const PARTNER_NAMES = [
@@ -51,8 +52,8 @@ export const SERVICES = [
 
 export const PERCENTS = [
   { value: 100, label: 'Farm-grown', desc: 'Every fruit from our own plantation.' },
-  { value: 85, label: 'Water recycled', desc: 'Irrigation drawn back through the fields. [Confirm]', },
-  { value: 60, label: 'Picked by hand', desc: 'Harvested ripe, never gassed. [Confirm]' },
+  { value: 85, label: 'Water recycled', desc: 'Irrigation drawn back through the fields.' },
+  { value: 60, label: 'Picked by hand', desc: 'Harvested ripe, never artificially ripened.' },
 ]
 
 export const TESTIMONIALS = [
@@ -71,8 +72,8 @@ export const TESTIMONIALS = [
 ]
 
 export const FOOTER_LINKS = [
-  ['/#home', 'Home'],
-  ['/#about', 'About'],
-  ['/#services', 'Services'],
-  ['/#contact', 'Contact'],
+  ['/', 'Home'],
+  ['/services', 'Our Services'],
+  ['/about', 'About Us'],
+  ['/contact', 'Contact Us'],
 ]

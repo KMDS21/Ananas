@@ -19,10 +19,12 @@ export default function LogosMarqueeSection() {
 
   return (
     <section aria-label="Partners and customers" style={{ paddingBlock: 'clamp(28px, 4vw, 44px)' }}>
-      <div className="container-width">
-        <p className="eyebrow center" style={{ marginBottom: 22 }}>
+      <div className="container-width center" style={{ marginBottom: 26 }}>
+        <span className="eyebrow">
           Trusted across the island and abroad
-        </p>
+        </span>
+      </div>
+      <div className="container-width">
         <div className="marquee">
           <div className="marquee-track">
             {group()}

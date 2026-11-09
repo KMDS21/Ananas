@@ -37,7 +37,7 @@ export default function VideoCtaSection() {
           className="media-slot mx-auto"
           style={{ aspectRatio: '16 / 9', maxWidth: 900 }}
         >
-          <span className="slot-tag">Plantation film — media pending</span>
+          <span className="slot-tag">Plantation film — Anans, Sri Lanka</span>
           <button
             type="button"
             className="play-btn"

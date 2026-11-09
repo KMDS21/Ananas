@@ -5,7 +5,6 @@ import ServicesSection from '../components/sections/ServicesSection'
 import AboutSection from '../components/sections/AboutSection'
 import VideoCtaSection from '../components/sections/VideoCtaSection'
 import TestimonialsSection from '../components/sections/TestimonialsSection'
-import ContactSection from '../components/sections/ContactSection'
 
 /* Home runs in the reference organization's order: opening view → figures →
    partner strip → services → about/percent proof → film CTA → testimonials
@@ -20,7 +19,6 @@ export default function Home() {
       <AboutSection />
       <VideoCtaSection />
       <TestimonialsSection />
-      <ContactSection />
     </>
   )
 }

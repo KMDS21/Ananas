@@ -7,12 +7,20 @@ export default function ServicesSection() {
   const { ref, className } = useReveal()
 
   return (
-    <section id="services" className="section-pad band-surface">
-      <div className="container-width">
-        <div ref={ref} className={className}>
-          <p className="eyebrow">Our Services</p>
-          <h2 style={{ margin: '16px 0 40px' }}>From our fields to your shelves</h2>
+    <section id="services" className="section-pad services-section">
+      <video
+        className="services-video-bg"
+        src="/Yellow%20Background.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+      />
+      <div className="services-overlay" aria-hidden="true" />
 
+      <div className="container-width services-content">
+        <div ref={ref} className={className}>
           <div className="grid-4">
             {SERVICES.map((service) => (
               <article key={service.idx} className="tile">

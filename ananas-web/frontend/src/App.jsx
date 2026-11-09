@@ -3,7 +3,11 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import SiteHeader from './components/layout/SiteHeader'
 import SiteFooter from './components/layout/SiteFooter'
+import PreFooterCtaSection from './components/sections/PreFooterCtaSection'
 import Home from './pages/Home'
+import About from './pages/About'
+import Services from './pages/Services'
+import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 
 // prefers-reduced-motion as a live media query (widely supported).
@@ -40,20 +44,24 @@ export default function App() {
       }
 
   return (
-    <>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <a href="#main" className="skip-link">Skip to content</a>
       <SiteHeader />
-      <main id="main">
+      <main id="main" style={{ flex: '1 0 auto' }}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={location.pathname} {...shellProps}>
             <Routes location={location}>
               <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </motion.div>
         </AnimatePresence>
       </main>
+      {location.pathname !== '/contact' && <PreFooterCtaSection />}
       <SiteFooter />
-    </>
+    </div>
   )
 }

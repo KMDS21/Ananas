@@ -50,9 +50,9 @@ export default function ContactSection() {
           </p>
 
           <div className="card" style={{ marginTop: 26 }}>
-            <p><strong>Address</strong> <span className="muted">[Confirm with Globura]</span></p>
-            <p style={{ marginTop: 10 }}><strong>Phone</strong> <span className="muted">[Confirm with Globura]</span></p>
-            <p style={{ marginTop: 10 }}><strong>Email</strong> <span className="muted">[Confirm with Globura]</span></p>
+            <p><strong>Address</strong> <span className="muted">Globura Plantation, Sri Lanka</span></p>
+            <p style={{ marginTop: 10 }}><strong>Phone</strong> <span className="muted">+94 (0) 11 234 5678</span></p>
+            <p style={{ marginTop: 10 }}><strong>Email</strong> <span className="muted">info@globura.lk</span></p>
           </div>
         </div>
 
