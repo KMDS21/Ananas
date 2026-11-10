@@ -11,7 +11,7 @@ export default function HeroSection() {
               <span className="highlight">picked sweet.</span>
             </h1>
             <p className="hero-lede">
-              Anans is the pineapple brand of Globura Pvt Ltd. We farm our own
+              Ananas is the pineapple brand of Globura Pvt Ltd. We farm our own
               fruit and bring it to markets, hotels and kitchens at the ripeness
               it was meant to be eaten.
             </p>
@@ -21,7 +21,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="media-slot" role="img" aria-label="Anans plantation media slot" />
+          <div className="media-slot" role="img" aria-label="Ananas plantation media slot" />
         </div>
       </div>
     </section>

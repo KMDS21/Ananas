@@ -3,12 +3,11 @@ import StatsSection from '../components/sections/StatsSection'
 import LogosMarqueeSection from '../components/sections/LogosMarqueeSection'
 import ServicesSection from '../components/sections/ServicesSection'
 import AboutSection from '../components/sections/AboutSection'
-import VideoCtaSection from '../components/sections/VideoCtaSection'
-import TestimonialsSection from '../components/sections/TestimonialsSection'
+import PlantationOverviewSection from '../components/sections/PlantationOverviewSection'
+import CeylonHeartBannerSection from '../components/sections/CeylonHeartBannerSection'
 
-/* Home runs in the reference organization's order: opening view → figures →
-   partner strip → services → about/percent proof → film CTA → testimonials
-   → contact. */
+/* Home page structure: opening view → figures → partner strip → services →
+   about/sustainability proof → corporate plantation overview → ceylon heart static image banner. */
 export default function Home() {
   return (
     <>
@@ -17,8 +16,8 @@ export default function Home() {
       <LogosMarqueeSection />
       <ServicesSection />
       <AboutSection />
-      <VideoCtaSection />
-      <TestimonialsSection />
+      <PlantationOverviewSection />
+      <CeylonHeartBannerSection />
     </>
   )
 }

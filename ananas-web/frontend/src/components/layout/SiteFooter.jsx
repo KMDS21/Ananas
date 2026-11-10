@@ -9,7 +9,7 @@ export default function SiteFooter() {
         <div className="footer-grid">
           <div>
             <div className="footer-brand-title">
-              <span style={{ color: 'var(--gold)' }}>🍍</span> Anans
+              Ananas
             </div>
             <p className="footer-tagline">
               The flagship pineapple brand of Globura Pvt Ltd. Grown slow under tropical Sri Lankan sunshine, harvested ripe, and supplied direct.
@@ -57,7 +57,7 @@ export default function SiteFooter() {
             </a>
             . All rights reserved.
           </span>
-          <span>Anans by Globura Pvt Ltd — Sri Lanka</span>
+          <span>Ananas by Globura Pvt Ltd — Sri Lanka</span>
         </div>
       </div>
     </footer>

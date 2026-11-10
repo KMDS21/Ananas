@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { NAV_LINKS } from '../../content/site'
 
 /* Fixed floating pill bar — light, translucent, the reference organization's
@@ -10,6 +10,12 @@ import { NAV_LINKS } from '../../content/site'
 export default function SiteHeader() {
   const [open, setOpen] = useState(false)
   const btnRef = useRef(null)
+  const location = useLocation()
+
+  // Automatically close mobile drawer when the page route changes
+  useEffect(() => {
+    setOpen(false)
+  }, [location.pathname])
 
   useEffect(() => {
     if (!open) return undefined
@@ -37,17 +43,19 @@ export default function SiteHeader() {
       <header className="topbar">
         <div className="bar-track">
           <Link to="/" className="brandmark" onClick={() => setOpen(false)}>
-            <span className="dot" aria-hidden="true" />
-            Anans
+            Ananas
           </Link>
 
           <nav className="navlinks" aria-label="Main navigation">
             {NAV_LINKS.map((link) => (
-              link.href.startsWith('/') && !link.href.includes('#') ? (
-                <Link key={link.href} to={link.href}>{link.label}</Link>
-              ) : (
-                <a key={link.href} href={link.href}>{link.label}</a>
-              )
+              <NavLink
+                key={link.href}
+                to={link.href}
+                end={link.href === '/'}
+                className={({ isActive }) => (isActive ? 'active' : '')}
+              >
+                {link.label}
+              </NavLink>
             ))}
           </nav>
 
@@ -74,15 +82,15 @@ export default function SiteHeader() {
       {open && (
         <nav id="site-drawer" className="nav-drawer" aria-label="Main navigation">
           {NAV_LINKS.map((link) => (
-            link.href.startsWith('/') && !link.href.includes('#') ? (
-              <Link key={link.href} to={link.href} onClick={() => setOpen(false)}>
-                {link.label}
-              </Link>
-            ) : (
-              <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-                {link.label}
-              </a>
-            )
+            <NavLink
+              key={link.href}
+              to={link.href}
+              end={link.href === '/'}
+              className={({ isActive }) => (isActive ? 'active' : '')}
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </NavLink>
           ))}
           <Link
             to="/contact"
