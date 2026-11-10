@@ -23,11 +23,10 @@ export default function ServicesSection() {
         <div ref={ref} className={className}>
           <div className="grid-4">
             {SERVICES.map((service) => (
-              <article key={service.idx} className="tile">
-                <span className="idx">{service.idx}</span>
-                <h3>{service.title}</h3>
-                <p className="tile-copy">{service.copy}</p>
-                <div className={`tile-visual ${service.tint}`} aria-hidden="true" />
+              <article key={service.idx} className="services-dark-glass-card">
+                <span className="about-cultivar-tag services-card-tag">{service.idx}</span>
+                <h3 className="services-card-title">{service.title}</h3>
+                <p className="services-card-copy">{service.copy}</p>
               </article>
             ))}
           </div>

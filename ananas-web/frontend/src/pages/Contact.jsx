@@ -15,6 +15,7 @@ const INTEREST_OPTIONS = [
 ]
 
 export default function Contact() {
+  const { ref: refHero, className: classHero } = useReveal()
   const { ref: refMain, className: classMain } = useReveal()
 
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
@@ -57,7 +58,24 @@ export default function Contact() {
 
   return (
     <div className="contact-page">
-      <div className={`contact-container contact-layout-grid ${classMain}`} ref={refMain}>
+      {/* ── Contact Hero Cover Banner ── */}
+      <section className="contact-hero-section">
+        <div className="contact-hero-overlay" />
+        <div className={`container-width contact-hero-content ${classHero}`} ref={refHero}>
+          <div className="contact-hero-inner">
+            <h1 className="contact-hero-title">
+              Connect Directly with Our Harvest Team
+            </h1>
+            <p className="contact-hero-lede">
+              Skip middlemen. Secure wholesale harvest allocations, schedule Giriulla plantation visits, and discuss international cold-chain export contracts.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Contact Channels & Form ── */}
+      <section className="contact-main-section">
+        <div className={`contact-container contact-layout-grid ${classMain}`} ref={refMain}>
         {/* ── Left Column: Direct Reach & Live Telemetry ── */}
         <div className="contact-left-col">
           <div className="contact-header-block">
@@ -285,6 +303,7 @@ export default function Contact() {
           )}
         </div>
       </div>
+      </section>
     </div>
   )
 }

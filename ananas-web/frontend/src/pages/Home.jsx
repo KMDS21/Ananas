@@ -15,8 +15,8 @@ export default function Home() {
       <StatsSection />
       <LogosMarqueeSection />
       <ServicesSection />
-      <AboutSection />
       <PlantationOverviewSection />
+      <AboutSection />
       <CeylonHeartBannerSection />
     </>
   )

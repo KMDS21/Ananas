@@ -469,4 +469,305 @@ Docs: `ANANS_CONTENT_AND_UI_SPEC.md` (content + UI spec) · `ANANS_PROJECT_PLAN.
   - Added `text-align: justify` and unified both terroir description paragraphs under "Where Sun, Rainfall, and Fertile Soil Align" to identical `1rem` font size and `1.65` line height for consistent typographical rhythm alongside the pillars timeline.
 - **Follow-ups:** Await user's explicit command before staging/committing to Git.
 
+### 2026-11-10 — this commit Removed eyebrow tag from Services hero section
+- **Areas:** `ananas-web/frontend/src/pages/Services.jsx` · this file
+- **What:**
+  - Removed `<span className="eyebrow">Enterprise & Wholesale Solutions</span>` tag from the top of the Services page for clean, immediate focus on the main headline.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Reordered Grading & Packing Standards to second section
+- **Areas:** `ananas-web/frontend/src/pages/Services.jsx` · this file
+- **What:**
+  - Reordered sections on the Services page so **"Grading & Packing Standards"** (`Supply Specifications & Commercial Grades`) is now positioned as the second section directly following the hero header, ahead of the 4 Key Core Services grid.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Enterprise redesign of Commercial Supply Capabilities
+- **Areas:** `ananas-web/frontend/src/pages/Services.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Replaced the previous 4 video tiles with an executive B2B **"Commercial Supply Capabilities"** showcase.
+  - Features 4 corporate solution cards with dedicated Lucide iconography (`ShoppingBag`, `Hotel`, `Ship`, `Factory`), market segment badges, technical specifications checklists (calibers, brix sweetness, packaging formats, certifications), and direct inquiry CTA links (`Inquire For Supply →`).
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Alternating split checkerboard showcase for Services page
+- **Areas:** `ananas-web/frontend/src/pages/Services.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Built an alternating 50/50 split checkerboard showcase matching the EOAS reference design (`.services-split-section`):
+    - **Row 1:** Deep charcoal text card on the left (**Fresh Table & Export Pineapples**) with bold white title, rich narrative paragraphs, and centered white-bordered button (**Fresh Export**) paired with full-bleed plantation photography on the right (`/images/C1.jpg`).
+    - **Row 2 (Reversed):** Full-bleed harvest photography on the left (`/images/B2.jpg`) paired with deep charcoal text card on the right (**Hotel & Foodservice Bulk Supply**) with centered white-bordered button (**Hospitality Bulk**).
+    - **Row 3:** Deep charcoal text card on the left (**Industrial Processing & Extraction**) with centered white-bordered button (**Industrial Volume**) paired with full-bleed photography on the right using the uploaded `/images/P1.jpg`.
+  - Updated `.services-split-btn` to use transparent background with a crisp `1.5px solid #ffffff` border and white text, removing the green fill.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Inline heading formatting for Cold Chain Logistics
+- **Areas:** `ananas-web/frontend/src/pages/Services.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed restrictive `maxWidth: '24ch'` inline style on the Cold Chain Logistics heading in `Services.jsx`.
+  - Added `.logistics-section-title` in `components.css` with `white-space: nowrap` for viewports ≥900px so **"Preserving Ripeness From Plantation To Port"** renders strictly on a single unbroken line across desktop viewports.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed tag and reduced title size in Cold Chain Logistics
+- **Areas:** `ananas-web/frontend/src/pages/Services.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed `<span className="eyebrow">Cold Chain Logistics</span>` tag above the heading in `Services.jsx`.
+  - Decreased `.logistics-section-title` size to `clamp(1.4rem, 2vw, 1.95rem)` for a more refined, balanced visual hierarchy.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Dark yellow accent for Plantation To Port
+- **Areas:** `ananas-web/frontend/src/pages/Services.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Styled `<span className="logistics-title-accent">Plantation To Port</span>` with solid dark yellow (`#c48800`) in `Services.jsx` and `components.css`, harmonizing with the brand's accent typography.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Switched plantation overview title to project font family
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Updated `.plantation-title` from serif `Playfair Display` to the brand's primary font family (`"Plus Jakarta Sans", "Inter", system-ui, sans-serif`).
+  - Removed all-caps transformation and balanced negative letter-spacing for **"Ananas by Globura."** and **"The Leading Innovator in the Plantation Industry."**.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Reduced vertical gap between About percentages and Plantation Overview
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Reduced `#about` bottom padding from `112px` to `clamp(20px, 3vw, 40px)`.
+  - Reduced `.plantation-overview-section` top padding from `112px` to `clamp(24px, 3.5vw, 44px)`.
+  - The combined gap between the percentage proof metrics and the corporate overview title is reduced by over 60%, creating a tight, cohesive vertical rhythm on the Home page.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Fine-tuned balanced breathing room between About and Overview
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Added a little bit more breathing room by adjusting `#about` bottom padding to `clamp(36px, 4.5vw, 56px)` and `.plantation-overview-section` top padding to `clamp(40px, 5vw, 68px)` for a balanced separation.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Added letter spacing to plantation overview heading
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Added positive letter spacing to `.plantation-title-dark` (`0.05em`) and `.plantation-title-green` (`0.04em`) for **"Ananas by Globura."** and **"The Leading Innovator in the Plantation Industry."**, giving the heading an open, airy, high-end editorial feel.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Applied About cultivars glass card theme to Home services & darkened background
+- **Areas:** `ananas-web/frontend/src/components/sections/ServicesSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Applied the dark frosted glass card theme from the About Us cultivars section (`about-cultivar-glass-card`) to the 4 services cards on the Home page (`ServicesSection.jsx`).
+  - Darkened the section background with `#0c100d`, set ambient video opacity to `0.45` with a `rgba(10, 16, 11, 0.78)` overlay and subtle `blur(2px)` backdrop filter for a rich, cinematic dark theme.
+  - Cards now feature gold uppercase index tags (`01`, `02`, `03`, `04`), crisp white headings, left-aligned prose (`rgba(255, 255, 255, 0.82)`), and gold border hover glow (`rgba(255, 198, 26, 0.5)`).
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Reduced letter spacing on plantation overview heading
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Reduced `letter-spacing` on `.plantation-title-dark` to `0.015em` and `.plantation-title-green` to `0.01em` for a tighter, refined headline presentation per user request.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Darkened card backgrounds and restored video clarity on Home services
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Increased background video clarity to `opacity: 0.95` and reduced section overlay to `rgba(10, 15, 11, 0.28)` without blur, allowing users to clearly view the dynamic background video.
+  - Darkened the 4 card backgrounds to `rgba(11, 16, 12, 0.84)` with `backdrop-filter: blur(16px)` and enhanced border/shadow (`0 18px 48px rgba(0, 0, 0, 0.42)`), making both the background video and the 4 service cards distinct, legible, and visually balanced.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Updated Ceylon banner button styling and destination
+- **Areas:** `ananas-web/frontend/src/components/sections/CeylonHeartBannerSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed green background from `.ceylon-banner-btn` on the Ceylon Heart banner and applied transparent background with `1.5px solid #ffffff` border and crisp white text.
+  - Updated button destination from `/services` to `/contact` with the contextual label **"Contact Our Sales Specialists"**, matching the established banner pattern.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Centered content in Home services cards
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Updated `.services-glass-card` and `.tile` to center-align all card elements (`align-items: center; text-align: center;`), including the gold index tags, titles, and body descriptions for a balanced, symmetrical card layout.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Fully centered services cards and their internal contents
+- **Areas:** `ananas-web/frontend/src/components/sections/ServicesSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Decoupled `services-glass-card` from `about-cultivar-glass-card` to prevent CSS cascade override on alignment.
+  - Centered cards horizontally and vertically within `.services-section` and `.services-cards-grid` (`max-width: 1240px; margin: 0 auto;`).
+  - Centered card internals vertically and horizontally (`align-items: center !important; justify-content: center !important; text-align: center !important;`) so index, title, and body sit centered inside every card.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Reverted card contents back to clean left alignment
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Reverted `.services-glass-card` and `.tile` content alignment back to left-aligned (`align-items: flex-start; text-align: left;`), restoring the sleek editorial layout matching the About Us cultivars cards per user request.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Restored previous tropical glassmorphic card style on Home services
+- **Areas:** `ananas-web/frontend/src/components/sections/ServicesSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Fully restored the previous card and section styling for Home services (`ServicesSection.jsx` & `components.css`).
+  - Restored `.tile` glassmorphism (`background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(28px) saturate(180%);`), gold index, centered typography, and rising color gradient tint animations (`.tile-visual`) on hover.
+  - Restored original ambient video section overlay (`rgba(250, 249, 245, 0.12)`).
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Implemented dark frosted glass cards with clear video visibility
+- **Areas:** `ananas-web/frontend/src/components/sections/ServicesSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Set `.services-dark-glass-card` background to deep dark frosted glass (`rgba(12, 17, 13, 0.88)`) with `backdrop-filter: blur(16px)` and subtle white border (`1px solid rgba(255, 255, 255, 0.2)`).
+  - Maintained full video visibility with `opacity: 1` on `.services-video-bg` and a gentle transparent overlay (`rgba(12, 16, 12, 0.28)`), ensuring both the dynamic video movement and the dark cards are crisp, distinct, and clearly viewable.
+  - Aligned typography and index badges to the About Us cultivars theme (`.about-cultivar-tag` in gold, `#ffffff` bold headings, and `rgba(255, 255, 255, 0.88)` left-aligned prose).
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Enhanced authentic glassmorphism specular gleam and blur
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Enhanced `.services-dark-glass-card` to an authentic smoked glass aesthetic with a crystal specular gradient gleam (`linear-gradient(140deg, rgba(255, 255, 255, 0.15) 0%, rgba(12, 18, 13, 0.55) 35%, rgba(8, 13, 9, 0.72) 100%)`).
+  - Increased frost diffusion with `backdrop-filter: blur(22px) saturate(190%)`.
+  - Added crisp glass rim refraction using `border: 1px solid rgba(255, 255, 255, 0.28)` and top specular reflection `inset 0 1px 1px rgba(255, 255, 255, 0.35)`.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Centered card content and increased glass transparency
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Centered all card elements both horizontally and vertically (`align-items: center; justify-content: center; text-align: center;`).
+  - Increased transparency of `.services-dark-glass-card` (`linear-gradient(140deg, rgba(255, 255, 255, 0.12) 0%, rgba(12, 18, 13, 0.30) 40%, rgba(8, 13, 9, 0.44) 100%)`) with `backdrop-filter: blur(14px) saturate(160%)`, allowing the ambient video behind to shine through with crystal translucency.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Enhanced authentic glassmorphism specular gleam and blur
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Enhanced `.services-dark-glass-card` to an authentic smoked glass aesthetic with a crystal specular gradient gleam (`linear-gradient(140deg, rgba(255, 255, 255, 0.15) 0%, rgba(12, 18, 13, 0.55) 35%, rgba(8, 13, 9, 0.72) 100%)`).
+  - Increased frost diffusion with `backdrop-filter: blur(22px) saturate(190%)`.
+  - Added crisp glass rim refraction using `border: 1px solid rgba(255, 255, 255, 0.28)` and top specular reflection `inset 0 1px 1px rgba(255, 255, 255, 0.35)`.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Centered card content and increased glass transparency
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Centered all card elements both horizontally and vertically (`align-items: center; justify-content: center; text-align: center;`).
+  - Increased transparency of `.services-dark-glass-card` (`linear-gradient(140deg, rgba(255, 255, 255, 0.12) 0%, rgba(12, 18, 13, 0.30) 40%, rgba(8, 13, 9, 0.44) 100%)`) with `backdrop-filter: blur(14px) saturate(160%)`, allowing the ambient video behind to shine through with crystal translucency.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Added spacing gap above Ananas by Globura overview section
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Increased `#about` bottom padding to `clamp(48px, 6vw, 72px)` and `.plantation-overview-section` top padding to `clamp(60px, 7.5vw, 88px)`.
+  - Creates a comfortable breathing gap between the sustainability percentage proof band and the "Ananas by Globura." corporate overview header.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Balanced About Us section height with terroir copy and credentials
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Added supporting Giriulla terroir copy and a 3-badge credentials strip (`Single-Estate Origin`, `Zero Artificial Ripening`, `Global G.A.P. Ready`) to the left column in `AboutSection.jsx`.
+  - Configured `.about-left-col` and `.about-right-col` with `height: 100%` and `justify-content: space-between`, eliminating the bottom blank space and ensuring the left content height matches the right-hand percentage stats symmetrically.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Unified font size across both About Us descriptive paragraphs
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Replaced divergent `.lede` styling with `.about-body-p` across both descriptive paragraphs in `AboutSection.jsx`.
+  - Unified font size to `clamp(0.98rem, 1.1vw, 1.05rem)` and line-height to `1.7` for harmonious visual consistency.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed Visit the plantation button on Home About Us section
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed `<a href="#contact" className="btn btn-gold">Visit the plantation</a>` from `AboutSection.jsx`.
+  - Centered left column content vertically (`justify-content: center`) to align harmoniously with the 3 percentage proof items on the right.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Unified font size across both About Us descriptive paragraphs
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Replaced divergent `.lede` styling with `.about-body-p` across both descriptive paragraphs in `AboutSection.jsx`.
+  - Unified font size to `clamp(0.98rem, 1.1vw, 1.05rem)` and line-height to `1.7` for harmonious visual consistency.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed Visit the plantation button on Home About Us section
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed `<a href="#contact" className="btn btn-gold">Visit the plantation</a>` from `AboutSection.jsx`.
+  - Centered left column content vertically (`justify-content: center`) to align harmoniously with the 3 percentage proof items on the right.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Centered quality badges and matched 2-column spatial balance
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Horizontally centered the 3 quality badge tags (`Single-Estate Origin`, `Zero Artificial Ripening`, `Global G.A.P. Ready`) in `.about-badges-strip` with subtle top separator border (`border-top: 1px solid var(--edge)`).
+  - Used `justify-content: space-between` with `height: 100%` on `.about-left-col` so the top prose starts level with the right column and the centered tags sit anchored at the bottom, perfectly matching the total vertical height of the percentage metrics.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Centered percentage proof metrics on About Us section
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Centered text alignment across `.about-right-col`, `.pct`, `.pct .val`, and `.pct .desc` (`text-align: center;`).
+  - Centered the percentage values (`100% Farm-grown`, `85% Water recycled`, `60% Picked by hand`) and their descriptions horizontally for balanced symmetry.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Replaced generic About Us eyebrow with dedicated topic
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx` · this file
+- **What:**
+  - Replaced the generic `<p className="eyebrow">About Us</p>` label with **"Our Cultivation Philosophy"**, setting a distinct, focused topic that naturally leads into "Farming the way we would want to buy it".
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed quality badge tags from About Us section
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed `.about-badges-strip` containing `Single-Estate Origin`, `Zero Artificial Ripening`, and `Global G.A.P. Ready` per user request.
+  - Adjusted `.about-left-col` with `justify-content: center` to keep the title and both descriptive paragraphs cleanly vertically centered alongside the right-hand percentage stats.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Replaced left-side text with 3-photo collage matching reference
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed all text descriptions and headings from the left column of `AboutSection.jsx` per user request.
+  - Implemented an asymmetrical 3-photo collage matching the user's reference screenshot: 1 full-height portrait image on the left with rounded corners and tag (`C2.jpg`), and 2 stacked landscape images on the right (`B2.jpg` and `C1.jpg`).
+  - Sized `.about-photo-collage` (`min-height: 360px; max-height: 440px;`) to match the vertical height of the 3 percentage stat items symmetrically.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed Plantation Harvest Team tag from collage
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed `<span className="about-collage-tag">Plantation Harvest Team</span>` from the tall portrait collage item in `AboutSection.jsx`.
+  - Cleaned up `.about-collage-tag` CSS for a clean, borderless photograph presentation.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Centered percentage proof metrics on About Us section
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Centered text alignment across `.about-right-col`, `.pct`, `.pct .val`, and `.pct .desc` (`text-align: center;`).
+  - Centered the percentage values (`100% Farm-grown`, `85% Water recycled`, `60% Picked by hand`) and their descriptions horizontally for balanced symmetry.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Replaced generic About Us eyebrow with dedicated topic
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx` · this file
+- **What:**
+  - Replaced the generic `<p className="eyebrow">About Us</p>` label with **"Our Cultivation Philosophy"**, setting a distinct, focused topic that naturally leads into "Farming the way we would want to buy it".
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed quality badge tags from About Us section
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed `.about-badges-strip` containing `Single-Estate Origin`, `Zero Artificial Ripening`, and `Global G.A.P. Ready` per user request.
+  - Adjusted `.about-left-col` with `justify-content: center` to keep the title and both descriptive paragraphs cleanly vertically centered alongside the right-hand percentage stats.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Replaced left-side text with 3-photo collage matching reference
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed all text descriptions and headings from the left column of `AboutSection.jsx` per user request.
+  - Implemented an asymmetrical 3-photo collage matching the user's reference screenshot: 1 full-height portrait image on the left with rounded corners and tag (`C2.jpg`), and 2 stacked landscape images on the right (`B2.jpg` and `C1.jpg`).
+  - Sized `.about-photo-collage` (`min-height: 360px; max-height: 440px;`) to match the vertical height of the 3 percentage stat items symmetrically.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed Plantation Harvest Team tag from collage
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed `<span className="about-collage-tag">Plantation Harvest Team</span>` from the tall portrait collage item in `AboutSection.jsx`.
+  - Cleaned up `.about-collage-tag` CSS for a clean, borderless photograph presentation.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Replaced C1 with P1 in photo collage
+- **Areas:** `ananas-web/frontend/src/components/sections/AboutSection.jsx` · this file
+- **What:**
+  - Updated the bottom-right collage image source from `/images/C1.jpg` to `/images/P1.jpg` per user request.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Moved Plantation Overview section directly after cards section
+- **Areas:** `ananas-web/frontend/src/pages/Home.jsx` · this file
+- **What:**
+  - Reordered sections on the Home page so that `PlantationOverviewSection` ("Ananas by Globura") immediately follows `ServicesSection` (the 4 cards), followed by `AboutSection` (photo collage & metrics) and `CeylonHeartBannerSection`.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
 ---

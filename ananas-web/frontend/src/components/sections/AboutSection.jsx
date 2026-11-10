@@ -1,30 +1,46 @@
 import { PERCENTS } from '../../content/site'
 import useReveal from '../../hooks/useReveal'
 
-/* About / proof band: running prose on the left, stacked percentage facts
-   (the way the reference organization presents them) on the right. */
+/* About section: 3-photo collage on the left, percentage metrics on the right */
 export default function AboutSection() {
   const { ref, className } = useReveal()
 
   return (
     <section id="about" className="section-pad">
-      <div className={`container-width grid-2 ${className}`} ref={ref}>
-        <div>
-          <p className="eyebrow">About Us</p>
-          <h2 style={{ margin: '16px 0 20px' }}>
-            Farming the way we would want to buy it
-          </h2>
-          <p className="lede">
-            Grown on our own plantation, picked by hand, cooled on the day it
-            leaves the field. No shortcuts, no gassed ripening, no surprises
-            between the farm and the buyer.
-          </p>
-          <a href="#contact" className="btn btn-gold" style={{ marginTop: 28 }}>
-            Visit the plantation
-          </a>
+      <div className={`container-width grid-2 about-grid-balanced ${className}`} ref={ref}>
+        <div className="about-left-col">
+          {/* 3-Photo Collage matching user reference layout */}
+          <div className="about-photo-collage">
+            <div className="about-collage-item item-tall">
+              <img
+                src="/images/C2.jpg"
+                alt="Plantation team and harvest across Giriulla fields"
+                className="about-collage-img"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="about-collage-item item-top-right">
+              <img
+                src="/images/B2.jpg"
+                alt="Pineapple field cultivation and selective picking"
+                className="about-collage-img"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="about-collage-item item-bottom-right">
+              <img
+                src="/images/P1.jpg"
+                alt="Freshly harvested export-grade pineapples"
+                className="about-collage-img"
+                loading="lazy"
+              />
+            </div>
+          </div>
         </div>
 
-        <div>
+        <div className="about-right-col">
           {PERCENTS.map((item) => (
             <div key={item.label} className="pct">
               <div className="val">
@@ -39,3 +55,4 @@ export default function AboutSection() {
     </section>
   )
 }
+
