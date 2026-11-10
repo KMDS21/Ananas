@@ -159,4 +159,314 @@ Docs: `ANANS_CONTENT_AND_UI_SPEC.md` (content + UI spec) · `ANANS_PROJECT_PLAN.
   - **Verified:** `npm run build` ✔ built in 2.04s · `npm run lint` ✔ (one warning, pre-existing `ui/button.tsx`).
   - **Follow-ups for the standing manual browser check:** at 1280 / 1720 / 1920+ widths confirm logo sits hard-left, links visually dead-centre (the `1fr auto 1fr` track centres within the 1720 content cap — flag if you want them centred to the *viewport* instead), CTA hard-right; phone: hamburger → drawer (Esc / outside-tap / link-tap), 44px+ targets, full-width hero CTAs ≤430px; tablet resize with drawer open (must force-hide ≥861px); sticky-bar legibility over the hero; first Tab = skip link; then the previously listed checks.
 
+### 2026-11-10 — this commit Contact Us pixel-fidelity matching screenshot & Home Page marketing showcase overhaul
+- **Areas:** `ananas-web/frontend` (`Contact.jsx`, `Home.jsx`, `ProductShowcaseSection.jsx`, `styles/components.css`, `SiteHeader.jsx`, `SiteFooter.jsx`, `About.jsx`, `HeroSection.jsx`, `index.html`), `ananas-web/backend` (`app.js`, `mailer.js`, `seed.js`) · this file
+- **What:**
+  - **Contact Us Page Layout (Matched faithfully to screenshot):**
+    - Removed redundant top hero banner to directly feature the 2-column layout on the uniform cream/sand canvas (`var(--surface)`).
+    - **Left Column:** "DIRECT CONTACTS" eyebrow, "Talk directly to the growers" heading, explanatory subtext, 3 white channel cards (Commercial Export Hotline with amber icon container, Wholesale & Tender Enquiries, Plantation & Packing House), and the dark "LIVE FIELD TELEMETRY" card with real-time pulsing indicator (`Harvest Active`) and Block 04 & 07 brix advisory.
+    - **Right Column:** High-converting "Request Commercial Quote" white card container.
+    - **Pill Grid Adaptability:** 4 category pills fit in a single row on wide displays (`grid-template-columns: repeat(4, 1fr)`), transitioning fluidly to a 2x2 touch-friendly grid on tablets and mobile screens (`repeat(2, 1fr)`) with 44px touch targets and no horizontal scrollbars.
+    - **Gutters on Wide Displays:** `.contact-container` configured for `max-width: 1680px` with minimum gutter padding (`clamp(16px, 2.5vw, 40px)`), eliminating wasted empty margins on 1440px–1920px+ monitors.
+    - **Zero Emojis:** Lock emoji removed from confidentiality line; Lucide icons used for all contact and status badges.
+  - **Home Page Marketing Overhaul (Replacing "A good day to grow"):**
+    - Retired `VideoCtaSection` (mock modal placeholder) in favor of the interactive `ProductShowcaseSection`.
+    - Interactive 3-cultivar switcher (`MD2 Super Sweet`, `Ceylon Mauritius`, `Giant Kew`) with live quality benchmarks: Brix Sweetness meter, Acidity profile, Transit window, Fruit weight calibration.
+    - 4 Value Pillars: 14–18 Month Slow Grow, 4h Rapid Pre-Cooling, Digital Brix Calibrated, 24h Colombo Port Run.
+    - Commercial Sample Carton banner with direct CTA to `/contact`.
+    - Emojis replaced with clean Lucide icons (`Leaf`, `Activity`).
+  - **Brand Uniformity & Logo Areas:**
+    - Standardized name to **Ananas** (not *Anans*) across all frontend views, index meta tags, backend endpoints, mailers, and database seed scripts.
+    - Navigation bar and footer brand logos stripped of all emojis, presenting clean, modern typography.
+- **Verified:** `npm run build` ✔ built cleanly in 2.84s (0 compilation or CSS errors).
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Typography upgrade: switched Space Grotesk to Plus Jakarta Sans & Inter
+- **Areas:** `ananas-web/frontend` (`index.html`, `src/index.css`, `src/styles/tokens.css`, `src/styles/components.css`, `tailwind.config.js`) · this file
+- **What:**
+  - Replaced the idiosyncratic, tech-monospaced-heritage `Space Grotesk` font family with **`Plus Jakarta Sans`** (supported by **`Inter`** and modern system sans fallbacks).
+  - Configured full Google Fonts preload link in `index.html` (weights 400, 500, 600, 700, 800) with `@import` in `index.css`.
+  - Updated `:root` typography in `tokens.css`: body set to `400 1rem/1.65 "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;` with antialiasing and crisp `-0.025em` tracking on headings (`h1`–`h4`).
+  - Updated button (`.btn`) and input (`.field`) component font definitions in `components.css`.
+  - Updated Tailwind `fontFamily.display` and `fontFamily.body` in `tailwind.config.js`.
+- **Why:** `Plus Jakarta Sans` delivers a much more refined, modern, professional enterprise B2B feel suited for high-caliber international trade and agricultural export.
+- **Verified:** `npm run build` ✔ built in 5.58s with 0 errors; 0 residual references to `Space Grotesk` in `src/`.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed Commercial Cultivars & Taste Spectrum section from Home
+- **Areas:** `ananas-web/frontend` (`src/pages/Home.jsx`, `src/styles/components.css`, deleted `ProductShowcaseSection.jsx`) · this file
+- **What:**
+  - Removed `<ProductShowcaseSection />` ("Commercial Cultivars & Taste Spectrum") from `Home.jsx`.
+  - Deleted unused component file `ProductShowcaseSection.jsx`.
+  - Cleaned up unused `.showcase-` classes from `components.css`.
+- **Verified:** `npm run build` ✔ built in 3.02s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed Testimonials section from Home
+- **Areas:** `ananas-web/frontend` (`src/pages/Home.jsx`, `src/styles/components.css`, deleted `TestimonialsSection.jsx`) · this file
+- **What:**
+  - Removed `<TestimonialsSection />` from `Home.jsx`.
+  - Deleted unused component file `TestimonialsSection.jsx`.
+  - Cleaned up slider and quote CSS classes from `components.css`.
+- **Verified:** `npm run build` ✔ built cleanly in 2.86s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Added Browns Plantations-style corporate overview section to Home
+- **Areas:** `ananas-web/frontend` (`src/components/sections/PlantationOverviewSection.jsx`, `src/pages/Home.jsx`, `src/styles/components.css`, `index.html`, `src/index.css`) · this file
+- **What:**
+  - Added new [`PlantationOverviewSection.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/components/sections/PlantationOverviewSection.jsx) modeled after the Browns Plantations reference uploaded by the user:
+    - **Header:** Prestigious serif typography via `Playfair Display` (`ANANAS BY GLOBURA.` in near-black, paired with `THE LEADING INNOVATOR IN THE PLANTATION INDUSTRY.` in emerald green `#1b7a42`).
+    - **Prose:** 3 centered, well-spaced paragraphs outlining the Giriulla acreage, sustainable equatorial cultivation, natural terroir, and 4-hour packhouse pre-cooling.
+    - **Metrics Row:** 3 clean metrics with Lucide outline icons on the left:
+      1. `Layers` icon + `50.00+` / `Of Total Orchard Extent`.
+      2. `TrendingUp` icon + `18.5° Brix` / `Peak Natural Sugar Certification`.
+      3. `Trees` icon + `07` / `Active Harvest Blocks in Rotation`.
+    - **Flank Styling:** Subtle organic background radiance accents for premium presentation.
+  - Added section to [`Home.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/pages/Home.jsx) right in the area between the sustainability proof and footer.
+- **Verified:** `npm run build` ✔ built in 3.63s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed icons from plantation stats & added Ceylon Heart static image banner
+- **Areas:** `ananas-web/frontend` (`src/components/sections/PlantationOverviewSection.jsx`, `src/components/sections/CeylonHeartBannerSection.jsx`, `src/pages/Home.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - **Plantation Stats Clean-Up:** Removed all icons (`Layers`, `TrendingUp`, `Trees`) from the metrics row in [`PlantationOverviewSection.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/components/sections/PlantationOverviewSection.jsx), centering the figures (`50.00+`, `18.5° Brix`, `07`) and descriptive labels cleanly.
+  - **Ceylon Heart Static Banner Section:** Created [`CeylonHeartBannerSection.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/components/sections/CeylonHeartBannerSection.jsx) right after the plantation section:
+    - Features a fixed static background image (`/images/B3.jpg` with `background-attachment: fixed; background-size: cover`).
+    - Dark protective overlay for high-contrast legibility.
+    - Centered crisp white outline box (`border: 1px solid rgba(255, 255, 255, 0.88)`).
+    - Heading: "Naturally Grown With a hint of Ceylon at heart".
+    - Copy: Celebrating the dedication of the Giriulla plantation team and sustainable export cultivation.
+    - Action: Pill-shaped green button ("See All Products") linking to `/services`.
+  - Added section to [`Home.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/pages/Home.jsx).
+- **Verified:** `npm run build` ✔ built cleanly in 3.06s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Inline heading alignment for plantation title
+- **Areas:** `ananas-web/frontend` (`src/components/sections/PlantationOverviewSection.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - Removed `<br />` inside `.plantation-title-green` to keep **"The Leading Innovator in the Plantation Industry."** on a single continuous line.
+  - Added `white-space: nowrap` for viewports ≥900px and expanded inner container width (`max-width: 1120px`) for inline presentation.
+- **Verified:** `npm run build` ✔ built in 2.79s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Plantation heading color updated to deep forest green
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Updated `.plantation-title-green` color from medium green (`#1b7a42`) to deep forest dark green (`#0d4a22`).
+- **Verified:** `npm run build` ✔ built in 3.29s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed icons from plantation stats & added Ceylon Heart static image banner
+- **Areas:** `ananas-web/frontend` (`src/components/sections/PlantationOverviewSection.jsx`, `src/components/sections/CeylonHeartBannerSection.jsx`, `src/pages/Home.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - **Plantation Stats Clean-Up:** Removed all icons (`Layers`, `TrendingUp`, `Trees`) from the metrics row in [`PlantationOverviewSection.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/components/sections/PlantationOverviewSection.jsx), centering the figures (`50.00+`, `18.5° Brix`, `07`) and descriptive labels cleanly.
+  - **Ceylon Heart Static Banner Section:** Created [`CeylonHeartBannerSection.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/components/sections/CeylonHeartBannerSection.jsx) right after the plantation section:
+    - Features a fixed static background image (`/images/B3.jpg` with `background-attachment: fixed; background-size: cover`).
+    - Dark protective overlay for high-contrast legibility.
+    - Centered crisp white outline box (`border: 1px solid rgba(255, 255, 255, 0.88)`).
+    - Heading: "Naturally Grown With a hint of Ceylon at heart".
+    - Copy: Celebrating the dedication of the Giriulla plantation team and sustainable export cultivation.
+    - Action: Pill-shaped green button ("See All Products") linking to `/services`.
+  - Added section to [`Home.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/pages/Home.jsx).
+- **Verified:** `npm run build` ✔ built cleanly in 3.06s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Inline heading alignment for plantation title
+- **Areas:** `ananas-web/frontend` (`src/components/sections/PlantationOverviewSection.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - Removed `<br />` inside `.plantation-title-green` to keep **"The Leading Innovator in the Plantation Industry."** on a single continuous line.
+  - Added `white-space: nowrap` for viewports ≥900px and expanded inner container width (`max-width: 1120px`) for inline presentation.
+- **Verified:** `npm run build` ✔ built in 2.79s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Plantation heading color updated to deep forest green
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Updated `.plantation-title-green` color from medium green (`#1b7a42`) to deep forest dark green (`#0d4a22`).
+- **Verified:** `npm run build` ✔ built in 3.29s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Active page color highlight indicator in navigation bar
+- **Areas:** `ananas-web/frontend` (`src/components/layout/SiteHeader.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - Upgraded navigation links in [`SiteHeader.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/components/layout/SiteHeader.jsx) to React Router's `NavLink` with `end={link.href === '/'}`.
+  - Added route change listener via `useLocation` to automatically dismiss the mobile drawer upon navigation.
+  - Added distinctive active page pill styling in [`components.css`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/styles/components.css):
+    - Desktop: Warm amber pill background (`#fef3c7`), bold dark amber text (`#b45309`), and subtle hairline border (`box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.28)`).
+    - Mobile Drawer: Highlighted amber background with a 4px left accent bar.
+- **Verified:** `npm run build` ✔ built cleanly in 2.94s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Box removal: pure text color active nav & borderless banner card
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - **Navigation Bar Active State:** Removed the background pill box (`#fef3c7`) and box-shadow. Active links now cleanly highlight solely via text color (`color: var(--gold-deep); font-weight: 700;`) without any background box or container.
+  - **Ceylon Heart Banner:** Removed the white rectangular outline border (`border: 1px solid rgba(...)`) and dark card background from `.ceylon-banner-card`. The heading, paragraph, and green CTA button now float cleanly and directly on the static image background.
+- **Verified:** `npm run build` ✔ built in 2.85s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit About page Our Cultivars section transformed to static image banner
+- **Areas:** `ananas-web/frontend` (`src/pages/About.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - Redesigned the **"Our Cultivars"** section in [`About.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/pages/About.jsx) to match the reference banner design with a static image background:
+    - Uses static fixed background `/images/B3.jpg` (`background-attachment: fixed; background-size: cover;`).
+    - Dark protective overlay for crisp contrast.
+    - Prominent heading: **"World-Class Varieties With a hint of Ceylon at heart"** with rich narrative prose.
+    - 3 semi-translucent frosted glass cards for the cultivars: **MD2 (Golden Sweet)**, **Mauritius (Queen Type)**, and **Kew (Smooth Cayenne)**.
+    - Cleaned up the bottom tags (`15°–18° Brix • Low Acid`, etc.) per user request so the cards maintain a clean text description.
+    - Green pill CTA button (**"See All Products & Sizing Specs"**) linking directly to `/services`.
+- **Verified:** `npm run build` ✔ built cleanly in 2.81s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit About page CTA styled with white border & re-targeted to sales contact
+- **Areas:** `ananas-web/frontend` (`src/pages/About.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - Removed the green background fill from the CTA button in the cultivars static banner.
+  - Styled with a transparent background, crisp 1.5px solid white border, white text, and a subtle translucent hover effect (`.ceylon-btn-bordered`).
+  - Updated button text to **"Contact Our Sales Specialists"** and redirected link to `/contact`.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit About page hero background cover /images/C1.jpg
+- **Areas:** `ananas-web/frontend` (`src/pages/About.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - Added full-width background cover `/images/C1.jpg` to the "Our Heritage & Plantation" hero section on [`About.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/pages/About.jsx).
+  - Added dark gradient overlay (`.about-hero-overlay`) to ensure high contrast for the title and lede text.
+  - Positioned hero with generous top padding (`clamp(120px, 16vh, 180px)`) so it flows naturally behind the translucent navigation header bar.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed Our Heritage & Plantation tag & maintained hero section size
+- **Areas:** `ananas-web/frontend` (`src/pages/About.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - Removed the `<span className="eyebrow">Our Heritage & Plantation</span>` tag from the hero section on [`About.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/pages/About.jsx).
+  - Added `min-height: clamp(460px, 55vh, 580px)` and balanced padding in [`components.css`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/styles/components.css) to preserve the full section height and breathing room.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Enterprise ESG upgrade for Community & Land Stewardship on About page
+- **Areas:** `ananas-web/frontend` (`src/pages/About.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - Redesigned the "Community & Land Stewardship" section on [`About.jsx`](file:///c:/Users/CyrusIT/Desktop/Ananas/ananas-web/frontend/src/pages/About.jsx) from a basic 2-column layout into an enterprise ESG & sustainability showcase:
+    - Centered mandate header with clear ESG statement.
+    - 4 distinct pillar cards with Lucide icons (`Users`, `Sun`, `Droplets`, `ShieldCheck`), certification tags, and comprehensive agronomic copy:
+      1. **Fair-Wage Harvester Welfare** (*100% Ethical Labor* badge)
+      2. **Natural Solar Maturation** (*Zero Chemical Forcing* badge)
+      3. **Closed-Loop Biomass Recycling** (*Water & Soil Protection* badge)
+      4. **End-to-End Field Traceability** (*Full Consignment Logs* badge)
+    - Bottom trust and compliance proof bar with `CheckCircle2` indicators for hand-harvesting, 4h pre-cooling, and 68 km Colombo port proximity.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed tag and icons from Community & Land Stewardship section
+- **Areas:** `ananas-web/frontend` (`src/pages/About.jsx`, `src/styles/components.css`) · this file
+- **What:**
+  - Removed `<span className="eyebrow">Community & Land Stewardship</span>` tag above the heading.
+  - Removed all icon containers (`Users`, `Sun`, `Droplets`, `ShieldCheck`, `CheckCircle2`) and card badges, giving the 4 pillar cards a clean, modern, text-focused presentation.
+  - Cleaned up unused `lucide-react` imports in `About.jsx` and obsolete icon CSS in `components.css`.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Inline heading formatting for Community & Land Stewardship
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Expanded `.stewardship-header` max-width to 1200px.
+  - Added `white-space: nowrap` for viewports ≥900px on `.stewardship-title` so **"Empowering Local Harvesters, Safeguarding Equatorial Soils"** displays strictly on a single continuous line on desktop.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Added dedicated icons to trust and compliance bar
+- **Areas:** `ananas-web/frontend/src/pages/About.jsx` · this file
+- **What:**
+  - Added dedicated Lucide icons to the 3 items in the stewardship trust bar:
+    1. `Sprout` for **"100% Hand-Harvested at Peak Maturity"**
+    2. `ThermometerSnowflake` for **"4-Hour Rapid Pre-Cooling to 8°C"**
+    3. `Truck` for **"68 km Direct Transit to Colombo Port"**
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Wave animated gradient on heading & white border frame restored
+- **Areas:** `ananas-web/frontend/src/pages/About.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - **Animated Wave Gradient:** Wrapped *"Safeguarding Equatorial Soils"* in `.stewardship-title-gradient` featuring a rich continuous gradient blend from deep plantation green (`#0D4A22` / `#15803d`) to caramel gold (`#d97706`) and project yellow (`#ffc61a`). Animated via keyframes `waveGradientFlow` (5s ease-in-out infinite alternate) creating an organic flowing wave across the text.
+  - **Card Centering:** Centered topics (`h3`) and content (`p`) across `.stewardship-card` in `components.css`.
+  - **White Outlined Frame:** Restored the crisp rectangular white outline border (`1.5px solid rgba(255, 255, 255, 0.9)`) on `.ceylon-banner-card` to match the static image reference.
+- **Verified:** `npm run build` ✔ built cleanly in 3.01s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Inline heading formatting for World-Class Varieties
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Expanded `.about-cultivars-inner` container to `1160px`.
+  - Removed line-wrapping `max-width: 26ch` on `.about-cultivars-heading` and added `white-space: nowrap` for viewports ≥900px with balanced clamp sizing so **"World-Class Varieties With a hint of Ceylon at heart"** displays on a single unbroken line across desktop viewports.
+- **Verified:** `npm run build` ✔ built cleanly in 3.62s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Dark green and dark yellow wave gradient update
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Shifted the animated wave gradient in `.stewardship-title-gradient` to a rich palette of deep plantation dark greens (`#093b1b`, `#0D4A22`) and deep dark golden yellow / amber-gold (`#8f6a00`, `#c48800`), replacing the brighter yellow with deep golden yellow for increased contrast and brand elegance.
+- **Verified:** `npm run build` ✔ built cleanly in 3.29s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed eyebrow tag from Our Cultivars section
+- **Areas:** `ananas-web/frontend/src/pages/About.jsx` · this file
+- **What:**
+  - Removed the `<span className="eyebrow">Our Cultivars</span>` tag above the cultivars static banner headline in `About.jsx` for a clean, consistent presentation.
+- **Verified:** `npm run build` ✔ built cleanly in 3.61s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Yellow and black circular rotating gradient
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Replaced linear directional motion with a circular rotating swirl (`conic-gradient`) blending signature project yellow (`#ffc61a`, `#eab308`) with deep body black (`#11150f`).
+  - Animated with a 360° `@keyframes rotateConic` driven by `@property --spin-angle` paired with smooth `circularOrbit` motion (8s linear spin, 12s orbital loop), eliminating linear bar artifacts and creating a seamless, organic circular rotation across the text.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Inline heading formatting for World-Class Varieties
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Expanded `.about-cultivars-inner` container to `1160px`.
+  - Removed line-wrapping `max-width: 26ch` on `.about-cultivars-heading` and added `white-space: nowrap` for viewports ≥900px with balanced clamp sizing so **"World-Class Varieties With a hint of Ceylon at heart"** displays on a single unbroken line across desktop viewports.
+- **Verified:** `npm run build` ✔ built cleanly in 3.62s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Dark green and dark yellow wave gradient update
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Shifted the animated wave gradient in `.stewardship-title-gradient` to a rich palette of deep plantation dark greens (`#093b1b`, `#0D4A22`) and deep dark golden yellow / amber-gold (`#8f6a00`, `#c48800`), replacing the brighter yellow with deep golden yellow for increased contrast and brand elegance.
+- **Verified:** `npm run build` ✔ built cleanly in 3.29s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Removed eyebrow tag from Our Cultivars section
+- **Areas:** `ananas-web/frontend/src/pages/About.jsx` · this file
+- **What:**
+  - Removed the `<span className="eyebrow">Our Cultivars</span>` tag above the cultivars static banner headline in `About.jsx` for a clean, consistent presentation.
+- **Verified:** `npm run build` ✔ built cleanly in 3.61s with 0 errors.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Replaced rotating swirl with smooth natural wave gradient
+- **Areas:** `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Replaced the conic rotation with a pure, organic flowing wave (`linear-gradient(115deg)`) on `.stewardship-title-gradient`.
+  - Softly blends plantation greens (`#0a3d1c`, `#0D4A22`, `#1b6834`) with warm gold and amber-yellow (`#a16207`, `#eab308`, `#ffc61a`) across an expansive `280% 100%` background size.
+  - Driven by an 8s alternating ease-in-out wave animation (`@keyframes naturalTextWave`) that rolls smoothly without hard edges or spinning artifacts.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Replaced gradient with solid dark yellow text color
+- **Areas:** `ananas-web/frontend/src/pages/About.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed all gradient clips and wave animation keyframes.
+  - Styled `<span className="stewardship-title-accent">Safeguarding Equatorial Soils</span>` with a clean, solid dark yellow text color (`#c48800`) for crisp legibility and sophisticated contrast alongside the `--ink` body title.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Compact sequential timeline for Key Agronomic Pillars
+- **Areas:** `ananas-web/frontend/src/components/sections/AgronomicPillarsTimeline.jsx`, `ananas-web/frontend/src/styles/components.css` · this file
+- **What:**
+  - Removed "Continuous Standards" badge/tag.
+  - Preserved strictly the 3 original pillars (**Soil Health**, **Water Management**, **Selective Pick**) within the exact compact bounds of the card without expanding.
+  - Removed all outer card box animations, nested border cards, and progress bar overlays.
+  - Styled with a subtle vertical line connecting 3 indicator dots (no numbers) that smoothly transitions the active dot and text color from item 1 to item 2 to item 3.
+  - Updated label from "Water Mgmt" to **"Water Management"**.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
+### 2026-11-10 — this commit Justified terroir description paragraphs in About page
+- **Areas:** `ananas-web/frontend/src/pages/About.jsx` · this file
+- **What:**
+  - Added `text-align: justify` and unified both terroir description paragraphs under "Where Sun, Rainfall, and Fertile Soil Align" to identical `1rem` font size and `1.65` line height for consistent typographical rhythm alongside the pillars timeline.
+- **Follow-ups:** Await user's explicit command before staging/committing to Git.
+
 ---

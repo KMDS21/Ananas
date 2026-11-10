@@ -1,4 +1,4 @@
-# Anans Web — Globura Pvt Ltd
+# Ananas Web — Globura Pvt Ltd
 
 **Sri Lankan pineapple brand website.** Built on a 3-tier MERN architecture.
 

@@ -1,6 +1,6 @@
-# Anans — Project Plan
+# Ananas — Project Plan
 
-> **Brand:** Anans by Globura Pvt Ltd, Sri Lanka
+> **Brand:** Ananas by Globura Pvt Ltd, Sri Lanka
 > **Stack:** 3-Tier MERN — React (Vite) · Express · MongoDB
 > **Spec:** `ANANS_CONTENT_AND_UI_SPEC.md`
 > **Branches:** `main` (history so far) · `frontend` (all frontend build work from 2026-11-09)

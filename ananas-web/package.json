@@ -2,7 +2,7 @@
   "name": "ananas-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Anans by Globura Pvt Ltd — 3-Tier MERN Web Application",
+  "description": "Ananas by Globura Pvt Ltd — 3-Tier MERN Web Application",
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
     "install:all": "npm install --prefix frontend; npm install --prefix backend",

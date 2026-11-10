@@ -9,7 +9,7 @@ import bcrypt    from 'bcryptjs'
 import Variety   from '../models/Variety.js'
 import Admin     from '../models/Admin.js'
 
-const URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/anans'
+const URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/ananas'
 await mongoose.connect(URI)
 console.log('Connected to MongoDB for seeding…')
 

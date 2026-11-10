@@ -17,7 +17,7 @@ app.use(mongoSanitize())
 
 // Health check
 app.get('/api/health', (req, res) =>
-  res.json({ status: 'ok', project: 'Anans by Globura', tier: 'backend' })
+  res.json({ status: 'ok', project: 'Ananas by Globura', tier: 'backend' })
 )
 
 // Routes

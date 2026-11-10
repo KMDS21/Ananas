@@ -10,7 +10,7 @@ const transport = nodemailer.createTransport({
 
 export async function sendInquiryEmail(inquiry) {
   await transport.sendMail({
-    from:    `"Anans Website" <${process.env.EMAIL_FROM}>`,
+    from:    `"Ananas Website" <${process.env.EMAIL_FROM}>`,
     to:      process.env.CONTACT_TO_EMAIL,
     subject: `New Bulk Inquiry from ${inquiry.name}`,
     text: `
