@@ -1,4 +1,7 @@
+import { Link } from 'react-router-dom'
+import { Sprout, ThermometerSnowflake, Truck } from 'lucide-react'
 import useReveal from '../hooks/useReveal'
+import AgronomicPillarsTimeline from '../components/sections/AgronomicPillarsTimeline'
 
 export default function About() {
   const { ref: refHero, className: classHero } = useReveal()
@@ -7,17 +10,19 @@ export default function About() {
   const { ref: refPractices, className: classPractices } = useReveal()
 
   return (
-    <div style={{ paddingTop: 'clamp(100px, 14vh, 140px)', minHeight: '80vh' }}>
-      {/* ── Header ────────────────────────────────────── */}
-      <section className="container-width section-pad" style={{ paddingTop: 0 }}>
-        <div ref={refHero} className={classHero} style={{ maxWidth: 860, margin: '0 auto', textAlign: 'center' }}>
-          <span className="eyebrow" style={{ marginBottom: 16 }}>Our Heritage & Plantation</span>
-          <h1 style={{ fontSize: 'clamp(2.6rem, 5.5vw, 4.4rem)', lineHeight: 1.05, margin: '14px 0 22px' }}>
-            Rooted in Sri Lankan Soil, Nurtured for the World
-          </h1>
-          <p className="hero-lede" style={{ margin: '0 auto', maxWidth: '64ch' }}>
-            Anans is the dedicated pineapple agro-brand of Globura Pvt Ltd. We cultivate, harvest, and distribute premium Sri Lankan pineapples backed by sustainable tropical farming standards.
-          </p>
+    <div className="about-page">
+      {/* ── Header with Cover Background (/images/C1.jpg) ── */}
+      <section className="about-hero-section">
+        <div className="about-hero-overlay" />
+        <div className={`container-width about-hero-content ${classHero}`} ref={refHero}>
+          <div className="about-hero-inner">
+            <h1 className="about-hero-title">
+              Rooted in Sri Lankan Soil, Nurtured for the World
+            </h1>
+            <p className="about-hero-lede">
+              Ananas is the dedicated pineapple agro-brand of Globura Pvt Ltd. We cultivate, harvest, and distribute premium Sri Lankan pineapples backed by sustainable tropical farming standards.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -27,100 +32,123 @@ export default function About() {
           <div>
             <span className="eyebrow">Tropical Terroir</span>
             <h2 style={{ margin: '16px 0 20px' }}>Where Sun, Rainfall, and Fertile Soil Align</h2>
-            <p className="lede" style={{ marginBottom: 16 }}>
+            <p style={{ marginBottom: 16, fontSize: '1rem', lineHeight: 1.65, color: 'var(--ink-70)', textAlign: 'justify' }}>
               Pineapples (<em>Ananas comosus</em>) thrive under high solar intensity, balanced tropical rainfall, and well-drained acidic soil (pH 4.5–5.5). Sri Lanka’s year-round equatorial climate provides the ideal micro-climatic window for slow, natural brix development without artificial forcing.
             </p>
-            <p className="muted" style={{ lineHeight: 1.6 }}>
+            <p style={{ fontSize: '1rem', lineHeight: 1.65, color: 'var(--ink-70)', textAlign: 'justify' }}>
               On our plantation, every crop cycle spans 14 to 18 months of disciplined agronomy. By adhering to natural maturation curves, our pineapples attain higher natural sugar density, vibrant golden pigmentation, and balanced organic acidity.
             </p>
           </div>
-          <div className="card" style={{ padding: clamp('24px', '3vw', '36px'), background: 'var(--card)' }}>
-            <h3 style={{ marginBottom: 16, color: 'var(--gold-deep)' }}>Key Agronomic Pillars</h3>
-            <ul style={{ display: 'grid', gap: 14, listStyle: 'none', padding: 0 }}>
-              <li style={{ display: 'flex', gap: 10 }}>
-                <strong style={{ minWidth: 120 }}>Soil Health:</strong>
-                <span className="muted">Organic green mulching, balanced mineral feeding, zero chemical ripening forcing.</span>
-              </li>
-              <li style={{ display: 'flex', gap: 10 }}>
-                <strong style={{ minWidth: 120 }}>Water Mgmt:</strong>
-                <span className="muted">Precision drip irrigation conserving water and preventing nutrient leaching.</span>
-              </li>
-              <li style={{ display: 'flex', gap: 10 }}>
-                <strong style={{ minWidth: 120 }}>Selective Pick:</strong>
-                <span className="muted">100% hand-harvested at optimal Brix sweetness stages (14°–18° Brix).</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Global Varieties Cultivated ───────────────── */}
-      <section className="container-width section-pad">
-        <div ref={refVarieties} className={classVarieties}>
-          <div className="center" style={{ marginBottom: 48 }}>
-            <span className="eyebrow">Our Cultivars</span>
-            <h2 style={{ margin: '16px auto 0', maxWidth: '24ch' }}>World-Class Varieties Grown With Care</h2>
-          </div>
-
-          <div className="grid-3">
-            <div className="card">
-              <span className="eyebrow" style={{ fontSize: '.75rem', marginBottom: 10 }}>Export Benchmark</span>
-              <h3>MD2 (Golden Sweet)</h3>
-              <p className="muted" style={{ margin: '12px 0 16px', fontSize: '.95rem' }}>
-                The gold standard in global pineapple trade. Exceptionally sweet, uniform golden flesh, low acidity, and remarkable shelf life resilience for sea and air freight.
-              </p>
-              <div style={{ fontSize: '.85rem', color: 'var(--gold-deep)', fontWeight: 600 }}>
-                Brix: 15°–18° • Low Acid • Extended Shelf Life
-              </div>
-            </div>
-
-            <div className="card">
-              <span className="eyebrow" style={{ fontSize: '.75rem', marginBottom: 10 }}>Island Heritage</span>
-              <h3>Mauritius (Queen Type)</h3>
-              <p className="muted" style={{ margin: '12px 0 16px', fontSize: '.95rem' }}>
-                Renowned for intense floral aroma, crisp firm texture, and bright, refreshing sweetness. Highly sought after by luxury island resorts and domestic retail buyers.
-              </p>
-              <div style={{ fontSize: '.85rem', color: 'var(--gold-deep)', fontWeight: 600 }}>
-                Fragrant • Crisp Firm Flesh • Island Favourite
-              </div>
-            </div>
-
-            <div className="card">
-              <span className="eyebrow" style={{ fontSize: '.75rem', marginBottom: 10 }}>High Yield & Juice</span>
-              <h3>Kew (Smooth Cayenne)</h3>
-              <p className="muted" style={{ margin: '12px 0 16px', fontSize: '.95rem' }}>
-                Substantial fruit mass with rich juice yield and balanced tangy notes. The top choice for industrial juice extractors, artisanal jams, and dehydrated rings.
-              </p>
-              <div style={{ fontSize: '.85rem', color: 'var(--gold-deep)', fontWeight: 600 }}>
-                Succulent • Tangy Sweetness • Ideal For Processing
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Ethical Farming & Transparency ────────────── */}
-      <section className="section-pad band-surface">
-        <div className={`container-width grid-2 ${classPractices}`} ref={refPractices} style={{ alignItems: 'center' }}>
           <div>
-            <span className="eyebrow">Community & Land Stewardship</span>
-            <h2 style={{ margin: '16px 0 20px' }}>Empowering Local Harvesters, Protecting Soil Viability</h2>
-            <p className="lede">
-              True agricultural excellence begins with the hands in the field. Globura Pvt Ltd guarantees ethical wage structures, safe protective equipment, and transparent field traceability for every crate shipped.
+            <AgronomicPillarsTimeline />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Global Varieties Cultivated (Static Parallax Image Banner) ───────────────── */}
+      <section className="about-cultivars-static-section">
+        <div className="about-cultivars-overlay" />
+        <div className={`container-width about-cultivars-content ${classVarieties}`} ref={refVarieties}>
+          <div className="about-cultivars-inner">
+            <h2 className="about-cultivars-heading">
+              World-Class Varieties With a hint of Ceylon at heart
+            </h2>
+            <p className="about-cultivars-prose">
+              Ananas cultivates Sri Lanka’s finest commercial cultivars across the Giriulla pineapple belt. Generations of trust and agronomic expertise have elevated our MD2 Golden Sweet, Ceylon Mauritius, and Giant Kew pineapples to global export benchmarks. We value the purity, natural brix sweetness, and ethical harvest that bring the finest tropical fruit to tables worldwide.
+            </p>
+
+            {/* 3 Cultivars Glass Cards */}
+            <div className="about-cultivars-grid">
+              <div className="about-cultivar-glass-card">
+                <span className="about-cultivar-tag">Export Benchmark</span>
+                <h3>MD2 (Golden Sweet)</h3>
+                <p>
+                  Exceptionally sweet, uniform golden flesh, ultra-low acidity, and extended reefer shelf life for global freight.
+                </p>
+              </div>
+
+              <div className="about-cultivar-glass-card">
+                <span className="about-cultivar-tag">Island Heritage</span>
+                <h3>Mauritius (Queen Type)</h3>
+                <p>
+                  Renowned for intense floral aroma, crisp crunchy texture, and bright, refreshing sweetness loved across resort kitchens.
+                </p>
+              </div>
+
+              <div className="about-cultivar-glass-card">
+                <span className="about-cultivar-tag">Juice &amp; Processing</span>
+                <h3>Kew (Smooth Cayenne)</h3>
+                <p>
+                  Substantial fruit mass with high juice yield over 78% and balanced sharp tang. Ideal for beverage bottling and glazes.
+                </p>
+              </div>
+            </div>
+
+            <div style={{ marginTop: 40, display: 'flex', justifyContent: 'center' }}>
+              <Link to="/contact" className="ceylon-banner-btn ceylon-btn-bordered" style={{ padding: '14px 38px', fontSize: '1rem' }}>
+                Contact Our Sales Specialists
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Community & Land Stewardship (Professional ESG Showcase) ────────────── */}
+      <section className="section-pad band-surface stewardship-section">
+        <div className={`container-width ${classPractices}`} ref={refPractices}>
+          <div className="stewardship-header">
+            <h2 className="stewardship-title">
+              Empowering Local Harvesters,{' '}
+              <span className="stewardship-title-accent">Safeguarding Equatorial Soils</span>
+            </h2>
+            <p className="stewardship-lede">
+              True agricultural excellence begins with the hands in our fields and the health of our soil. Globura Agro Estates operates under strict ethical labor standards, closed-loop organic recycling, and full consignment traceability from field to port.
             </p>
           </div>
-          <div style={{ display: 'grid', gap: 20 }}>
-            <div className="card">
-              <h4>Direct Traceability</h4>
-              <p className="small muted" style={{ marginTop: 6 }}>
-                Every consignment links back to harvest block identifiers, grading records, and harvest dates.
+
+          <div className="stewardship-grid-4">
+            <div className="stewardship-card">
+              <h3>Fair-Wage Harvester Welfare</h3>
+              <p>
+                Living wage premiums, certified protective gear, and agronomy training for our Giriulla estate families.
               </p>
             </div>
-            <div className="card">
-              <h4>Zero Forced Ripening</h4>
-              <p className="small muted" style={{ marginTop: 6 }}>
-                We reject ethephon/calcium carbide ripening chemicals. Our sweetness is created by equatorial sunshine alone.
+
+            <div className="stewardship-card">
+              <h3>Natural Solar Maturation</h3>
+              <p>
+                Zero chemical forcing or calcium carbide. Every fruit matures naturally over 14–18 months under equatorial sun.
               </p>
+            </div>
+
+            <div className="stewardship-card">
+              <h3>Closed-Loop Biomass Recycling</h3>
+              <p>
+                Harvest crowns are mulched back into topsoil to retain organic moisture, paired with precision drip irrigation.
+              </p>
+            </div>
+
+            <div className="stewardship-card">
+              <h3>End-to-End Field Traceability</h3>
+              <p>
+                Every export carton is digitally mapped to harvest block logs, refractometer brix readings, and cold-chain timestamps.
+              </p>
+            </div>
+          </div>
+
+          {/* Trust & Compliance Proof Bar */}
+          <div className="stewardship-trust-bar">
+            <div className="stewardship-trust-item">
+              <Sprout size={18} className="text-leaf" />
+              <span>100% Hand-Harvested at Peak Maturity</span>
+            </div>
+            <div className="stewardship-trust-item">
+              <ThermometerSnowflake size={18} className="text-leaf" />
+              <span>4-Hour Rapid Pre-Cooling to 8°C</span>
+            </div>
+            <div className="stewardship-trust-item">
+              <Truck size={18} className="text-leaf" />
+              <span>68 km Direct Transit to Colombo Port</span>
             </div>
           </div>
         </div>
@@ -132,4 +160,3 @@ export default function About() {
 function clamp(min, pref, max) {
   return `clamp(${min}, ${pref}, ${max})`
 }
-
