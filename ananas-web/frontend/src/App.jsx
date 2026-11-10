@@ -27,6 +27,17 @@ function usePrefersReduced() {
   return reduced
 }
 
+// Scroll to top of the related page on every route navigation
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [pathname])
+
+  return null
+}
+
 export default function App() {
   const location = useLocation() // App renders inside <BrowserRouter> (main.jsx)
   const reduced = usePrefersReduced()
@@ -45,6 +56,7 @@ export default function App() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <ScrollToTop />
       <a href="#main" className="skip-link">Skip to content</a>
       <SiteHeader />
       <main id="main" style={{ flex: '1 0 auto' }}>

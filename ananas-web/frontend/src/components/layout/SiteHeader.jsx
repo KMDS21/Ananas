@@ -17,6 +17,11 @@ export default function SiteHeader() {
     setOpen(false)
   }, [location.pathname])
 
+  const handleNavClick = () => {
+    setOpen(false)
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }
+
   useEffect(() => {
     if (!open) return undefined
 
@@ -42,7 +47,7 @@ export default function SiteHeader() {
     <>
       <header className="topbar">
         <div className="bar-track">
-          <Link to="/" className="brandmark" onClick={() => setOpen(false)}>
+          <Link to="/" className="brandmark" onClick={handleNavClick}>
             Ananas
           </Link>
 
@@ -53,13 +58,14 @@ export default function SiteHeader() {
                 to={link.href}
                 end={link.href === '/'}
                 className={({ isActive }) => (isActive ? 'active' : '')}
+                onClick={handleNavClick}
               >
                 {link.label}
               </NavLink>
             ))}
           </nav>
 
-          <Link to="/contact" className="btn btn-dark btn-sm nav-cta">Order in bulk</Link>
+          <Link to="/contact" className="btn btn-dark btn-sm nav-cta" onClick={handleNavClick}>Order in bulk</Link>
 
           <button
             ref={btnRef}
@@ -87,7 +93,7 @@ export default function SiteHeader() {
               to={link.href}
               end={link.href === '/'}
               className={({ isActive }) => (isActive ? 'active' : '')}
-              onClick={() => setOpen(false)}
+              onClick={handleNavClick}
             >
               {link.label}
             </NavLink>
@@ -95,7 +101,7 @@ export default function SiteHeader() {
           <Link
             to="/contact"
             className="btn btn-dark drawer-cta"
-            onClick={() => setOpen(false)}
+            onClick={handleNavClick}
           >
             Order in bulk
           </Link>
