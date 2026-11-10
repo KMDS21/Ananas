@@ -5,6 +5,9 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    host: true,
+  },
   resolve: {
     // matches "@/..." aliases in tsconfig.json (shadcn + our components)
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

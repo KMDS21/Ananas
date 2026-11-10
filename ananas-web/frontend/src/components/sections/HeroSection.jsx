@@ -82,7 +82,7 @@ export default function HeroSection() {
       <div className="container-width hero-cover-content">
         <h1 className="hero-ananas-outline">ANANAS</h1>
         <p className="hero-cover-lede">
-          The single-estate pineapple brand of Globura Pvt Ltd. Grown slow under tropical Sri Lankan sunshine, picked ripe, and supplied direct to commercial markets worldwide.
+          The flagship pineapple brand of Globura Pvt Ltd. Grown slow under tropical Sri Lankan sunshine, picked ripe, and supplied direct to commercial markets worldwide.
         </p>
         <div className="hero-cover-actions">
           <Link to="/contact" className="btn btn-gold hero-cta-btn">
