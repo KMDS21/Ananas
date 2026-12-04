@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PhoneCall, Mail, MapPin, ArrowUpRight } from 'lucide-react'
 import { FOOTER_LINKS } from '../../content/site'
+import { SnowToggle } from '../ChristmasSnow'
 
 export default function SiteFooter() {
   const handleTopClick = () => {
@@ -141,6 +142,7 @@ export default function SiteFooter() {
             . All rights reserved.
           </div>
           <div className="footer-copy-right">
+            <SnowToggle />
             <span>Ananas by Globura Pvt Ltd</span>
             <span className="footer-copy-sep">•</span>
             <span>Ceylon Pineapples</span>

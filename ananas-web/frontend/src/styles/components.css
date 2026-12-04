@@ -2419,3 +2419,56 @@ select.field { appearance: none; background-image: none; }
   box-shadow: none;
 }
 
+
+/* -- December snow (1–31 Dec) ----------------------------------------------
+   One fixed, full-viewport canvas appended to <body> by ChristmasSnow.jsx.
+   It sits above the page content (z-index 40) but below the fixed navbar
+   (80) and the skip link (120), and takes no pointer events, so the field
+   reads as weather falling in front of the page while every control stays
+   clickable. lib/snow.js decides the season and removes the layer entirely
+   outside December; reduced motion, data-motion="off" and the footer's
+   "Snow off" word all stop it. Ink is a plain hex because the canvas reads
+   it: pure white, crisp against the dark hero and footer bands. */
+.snow {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+  --snow-ink: #ffffff;
+}
+html[data-snow="off"] .snow,
+html[data-motion="off"] .snow {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
+
+/* the pause is a word in the legal row, like the copyright links — not a button */
+.footer-snow-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-snow-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color var(--speed);
+}
+.footer-snow-toggle:hover {
+  color: var(--gold);
+}
+.footer-snow-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

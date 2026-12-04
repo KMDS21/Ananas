@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import SiteHeader from './components/layout/SiteHeader'
 import SiteFooter from './components/layout/SiteFooter'
+import { Snowfall } from './components/ChristmasSnow'
 import PreFooterCtaSection from './components/sections/PreFooterCtaSection'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -74,6 +75,7 @@ export default function App() {
       </main>
       {location.pathname !== '/contact' && <PreFooterCtaSection />}
       <SiteFooter />
+      <Snowfall />
     </div>
   )
 }
